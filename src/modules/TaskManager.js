@@ -27,6 +27,15 @@ export class TaskManager{
         return allDocs;
     }
 
+    async GetSingleTask(taskID){
+        const currentUser = firebaseAuth.currentUser;
+        const taskRef = doc(firestoreDB, currentUser.email, taskID);
+
+        let task = await getDoc(taskRef);
+        console.log(task.data());
+        return task.data();
+    }
+
     // Uploads inputed task to firestore database
     async UploadTask(newTask) {
         const currentUser = firebaseAuth.currentUser;

@@ -48,7 +48,8 @@ export default function HomeScreen({navigation}){
                     <Text style={styles.taskBlock.date}>Do by: {new Date(taskList[0].start).toLocaleString("en-US")}</Text>
                     <Text style={styles.taskBlock.title}>{taskList[0].name}</Text>
                     <Text style={styles.taskBlock.description}>{taskList[0].description}</Text>
-                    <Pressable>
+                    <Pressable
+                        onPress={() => navigation.navigate("editTask", {taskID: taskList[0].id})}>
                         <Text style={styles.taskBlock.editButton}>Edit</Text>
                     </Pressable>
                 </View>

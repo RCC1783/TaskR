@@ -35,6 +35,7 @@ const tasks = [
 		{name: "Study Session", description: "study for next week", type: TaskType.REMINDER, start: new Date(2026, 10, 21, 16, 30).getTime(), end: -1, taskStatus: TaskStatus.INCOMPLETE },
 		{name: "Work on Project", description: "Do Stuff for Comp Sci Project", type: TaskType.REMINDER, start: new Date(2026, 10, 15, 16, 30).getTime(), end: -1, taskStatus: TaskStatus.COMPLETE }
 		];
+		
 export function CalenderTask({task, dynamicStyle}) {
 	const timeText = (task.type === TaskType.EVENT) ? new Date(task.start).toLocaleTimeString("en-US") + " - " + new Date(task.end).toLocaleTimeString("en-US")
 		: new Date(task.start).toLocaleTimeString("en-US");

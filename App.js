@@ -12,6 +12,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { Reminders } from './src/modules/Reminders';
 import AgendaScreen from './src/screens/AgendaScreen';
+import EditTask from './src/screens/EditTask';
 
 
 /* Copy & paste in your terminal to install these to your project folder:
@@ -55,6 +56,7 @@ export default function App() {
             <Stack.Screen name="agenda" component={AgendaScreen} />
             <Stack.Screen name="login" component={LoginScreen} />
             <Stack.Screen name="newTask" component={CreateNewTask} options={{presentation: "modal"}}/>
+            <Stack.Screen name="editTask" component={EditTask} options={{presentation: "modal"}}/>
           </Stack.Navigator>
         </NavigationContainer>
       </SafeAreaProvider>

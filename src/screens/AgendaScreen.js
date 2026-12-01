@@ -45,7 +45,7 @@ export default function AgendaScreen({navigation}) {
                     <View style={styles.taskBlock}>
                         <Checkbox 
                             value={item.taskStatus != 0} 
-                            onValueChange={() => TaskManager.UpdateTaskStatus(item.id, (item.taskStatus + 1) % 3).then(result => {setTaskList(result)})}/>
+                            onValueChange={() => taskManager.UpdateTaskStatus(item.id, (item.taskStatus + 1) % 3).then(result => {setTaskList(result)})}/>
                         <Text style={styles.taskBlock.date}>Do by: {new Date(item.start).toLocaleString("en-US")}</Text>
                         <Text style={styles.taskBlock.title}>{item.name}</Text>
                         <Text style={styles.taskBlock.description}>{item.description}</Text>
