@@ -7,40 +7,21 @@ import { Calender } from "../modules/Calender"
 import { styles } from "../styles";
 import { NavMenu } from "../modules/navMenu";
 import { useCallback, useEffect, useState } from "react";
-import { collection, deleteDoc, getDocs, doc, Timestamp } from "firebase/firestore";
-import { firestoreDB } from "../firebaseConfig";
-
-// Function to get tasks from firebase
-export async function GetTasks(){
-    const querySnapshot = await getDocs(collection(firestoreDB, "test"));
-    let allDocs = [];
-    querySnapshot.forEach((doc) => {
-        allDocs.push({
-            ...doc.data(),
-            id: doc.id
-        });
-    });
-    
-    return allDocs;
-}
-
-async function DeleteTasks() {
-	const query = await getDocs(collection(firestoreDB, "test"));
-	query.forEach(async (docSnapshot) => {
-		await deleteDoc(doc(firestoreDB, "test", docSnapshot.id));
-	});
-}
+import { Checkbox } from 'expo-checkbox'
+import { collection, deleteDoc, getDocs, doc, Timestamp, getDoc, setDoc, updateDoc } from "firebase/firestore";
+import { firebaseAuth, firestoreDB } from "../firebaseConfig";
+import { TaskManager } from "../modules/TaskManager";
 
 // The main screen of the application. Displays most upcoming task and calendar view
 export default function HomeScreen({navigation}){
-    // const navigation = useNavigation();
     let date = new Date();
+    const taskManager = new TaskManager();
 
     const [taskList, setTaskList] = useState([]);
 
     useFocusEffect(
         useCallback(() => {
-            GetTasks().then(result => { setTaskList(result);});
+            taskManager.GetTasks().then(result => { setTaskList(result);});
         }, [])
     );
 
@@ -57,11 +38,13 @@ export default function HomeScreen({navigation}){
             <Text style={styles.h1}>{date.toDateString()}</Text>
             
             <View style={styles.hr}/>
-
             <Text style={styles.h2}>Upcoming</Text>
 
             {taskList.length > 0 && (
                 <View style={styles.taskBlock}>
+                    <Checkbox 
+                        value={taskList[0].taskStatus != 0} 
+                        onValueChange={() => TaskManager.UpdateTaskStatus(taskList[0].id, (taskList[0].taskStatus + 1) % 3).then(result => {setTaskList(result)})}/>
                     <Text style={styles.taskBlock.date}>Do by: {new Date(taskList[0].start).toLocaleString("en-US")}</Text>
                     <Text style={styles.taskBlock.title}>{taskList[0].name}</Text>
                     <Text style={styles.taskBlock.description}>{taskList[0].description}</Text>

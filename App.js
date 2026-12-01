@@ -22,6 +22,7 @@ import AgendaScreen from './src/screens/AgendaScreen';
 - npx expo install expo-camera
 - npx expo install expo-font expo-splash-screen
 - npx expo install expo-notifications
+- npx expo install expo-checkbox
 */
 
 const Stack = createNativeStackNavigator();

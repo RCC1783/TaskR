@@ -1,6 +1,7 @@
 import { Text, View, Pressable, FlatList, } from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Checkbox } from 'expo-checkbox'
 // import { InteractivePressable } from "../modules/InteractivePressable"
 
 import { styles } from "../styles";
@@ -8,25 +9,26 @@ import { NavMenu } from "../modules/navMenu";
 import { useCallback, useEffect, useState } from "react";
 // import { collection, getDocs, Timestamp } from "firebase/firestore";
 // import { firestoreDB } from "../firebaseConfig";
-import { GetTasks } from "./HomeScreen";
+import { TaskManager } from "../modules/TaskManager";
 
 // Screen to display all tasks chronologically from oldest to newest
 export default function AgendaScreen({navigation}) {
     let date = new Date();
+    const taskManager = new TaskManager();
     
-        const [taskList, setTaskList] = useState([]);
+    const [taskList, setTaskList] = useState([]);
     
-        useFocusEffect(
-            useCallback(() => {
-                GetTasks().then(result => { setTaskList(result);});
-            }, [])
-        );
-    
-        useEffect(() => {
-            taskList.sort((a, b) => {
-                return a.start - b.start;
-            })
-        }, [taskList])
+    useFocusEffect(
+        useCallback(() => {
+            taskManager.GetTasks().then(result => { setTaskList(result);});
+        }, [])
+    );
+
+    useEffect(() => {
+        taskList.sort((a, b) => {
+            return a.start - b.start;
+        })
+    }, [taskList])
 
     return(
         <SafeAreaView style={styles.viewportContainer}>
@@ -41,6 +43,9 @@ export default function AgendaScreen({navigation}) {
                 keyExtractor={item => item.id}
                 renderItem={({item}) => (
                     <View style={styles.taskBlock}>
+                        <Checkbox 
+                            value={item.taskStatus != 0} 
+                            onValueChange={() => TaskManager.UpdateTaskStatus(item.id, (item.taskStatus + 1) % 3).then(result => {setTaskList(result)})}/>
                         <Text style={styles.taskBlock.date}>Do by: {new Date(item.start).toLocaleString("en-US")}</Text>
                         <Text style={styles.taskBlock.title}>{item.name}</Text>
                         <Text style={styles.taskBlock.description}>{item.description}</Text>

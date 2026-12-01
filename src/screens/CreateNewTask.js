@@ -8,18 +8,9 @@ import { Task } from "../modules/Task"
 import { Host, Slider, Column } from "@expo/ui"
 import { InteractivePressable } from "../modules/InteractivePressable";
 import { NavMenu } from "../modules/navMenu"
+import { firebaseAuth } from "../firebaseConfig";
+import { TaskManager } from "../modules/TaskManager";
 
-// Uploads inputed task to firestore database
-async function UploadTask(newTask) {
-    try{
-        const docRef = doc(collection(firestoreDB, 'test'));
-        setDoc(docRef, {
-            ...newTask
-        });
-    } catch{
-        console.error("Fail to create task");
-    }
-}
 function monthStringify(month) {
 	const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 	return months[Math.round(month)];
@@ -62,9 +53,11 @@ export default function CreateNewTask({navigation}){
 	const [taskHour, setTaskHour] = useState(d.getHours());
 	const [taskMinute, setTaskMinute] = useState(d.getMinutes());
 
+	const taskManager = new TaskManager();
+
     useEffect(() => {
         if(newTask == null) return;
-        UploadTask(newTask);
+        taskManager.UploadTask(newTask);
         navigation.goBack();
     }, [newTask])
 
