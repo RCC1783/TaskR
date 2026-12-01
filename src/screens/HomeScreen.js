@@ -44,7 +44,7 @@ export default function HomeScreen({navigation}){
                 <View style={styles.taskBlock}>
                     <Checkbox 
                         value={taskList[0].taskStatus != 0} 
-                        onValueChange={() => TaskManager.UpdateTaskStatus(taskList[0].id, (taskList[0].taskStatus + 1) % 3).then(result => {setTaskList(result)})}/>
+                        onValueChange={() => taskManager.UpdateTaskStatus(taskList[0].id, (taskList[0].taskStatus + 1) % 3).then(result => {setTaskList(result)})}/>
                     <Text style={styles.taskBlock.date}>Do by: {new Date(taskList[0].start).toLocaleString("en-US")}</Text>
                     <Text style={styles.taskBlock.title}>{taskList[0].name}</Text>
                     <Text style={styles.taskBlock.description}>{taskList[0].description}</Text>
