@@ -13,6 +13,7 @@ import { useEffect } from 'react';
 import { Reminders } from './src/modules/Reminders';
 import AgendaScreen from './src/screens/AgendaScreen';
 import EditTask from './src/screens/EditTask';
+import { VoiceNotes } from './src/screens/VoiceNotes';
 
 
 /* Copy & paste in your terminal to install these to your project folder:
@@ -23,7 +24,11 @@ import EditTask from './src/screens/EditTask';
 - npx expo install expo-camera
 - npx expo install expo-font expo-splash-screen
 - npx expo install expo-notifications
+
+## new 
 - npx expo install expo-checkbox
+- npx expo install expo-audio
+- npx expo install expo-file-system
 */
 
 const Stack = createNativeStackNavigator();
@@ -55,6 +60,7 @@ export default function App() {
             <Stack.Screen name="home" component={HomeScreen} />
             <Stack.Screen name="agenda" component={AgendaScreen} />
             <Stack.Screen name="login" component={LoginScreen} />
+            <Stack.Screen name="voiceNotes" component={VoiceNotes} />
             <Stack.Screen name="newTask" component={CreateNewTask} options={{presentation: "modal"}}/>
             <Stack.Screen name="editTask" component={EditTask} options={{presentation: "modal"}}/>
           </Stack.Navigator>
