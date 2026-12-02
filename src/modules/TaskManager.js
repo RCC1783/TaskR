@@ -11,6 +11,7 @@ import { Checkbox } from 'expo-checkbox'
 import { collection, deleteDoc, getDocs, doc, Timestamp, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { firebaseAuth, firestoreDB } from "../firebaseConfig";
 
+// class which organzes all functions which send and retrieve tasks to and from firebase.
 export class TaskManager{
     async GetTasks(){
         const currentUser = firebaseAuth.currentUser;
@@ -48,7 +49,7 @@ export class TaskManager{
             console.error("Fail to create task");
         }
     }
-
+	// used to mark tasks as complete.
     async UpdateTaskStatus(taskID, newStatus) {
         const currentUser = firebaseAuth.currentUser;
         const taskRef = doc(firestoreDB, currentUser.email, taskID);

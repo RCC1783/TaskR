@@ -12,6 +12,7 @@ export const TaskStatus = {
 	IN_PROGRESS: 1,
 	COMPLETE: 2
 };
+// Task is a data class which contains all relevant task information.
 export class Task {
 	name;
 	description;
@@ -27,15 +28,8 @@ export class Task {
 		this.end = end;
 		this.taskStatus = taskStatus;
 	}
-}
-const tasks = [
-		{name: "Homework", description: "Math Homework", type: TaskType.DUE_DATE, start: new Date(2026, 10, 20, 23).getTime(), end: -1, taskStatus: TaskStatus.INCOMPLETE },
-		{name: "Group Meeting", description: "Business Planning Group Meeting for Project 2", type: TaskType.EVENT, start: new Date(2026, 10, 19, 11, 30).getTime(), end: new Date(2026, 10, 19, 13, 30).getTime(), taskStatus: TaskStatus.INCOMPLETE },
-		{name: "Laundry Day", description: "Do your laundry!!!!", type: TaskType.REMINDER, start: new Date(2026, 10, 21, 16).getTime(), end: -1, taskStatus: TaskStatus.INCOMPLETE },
-		{name: "Study Session", description: "study for next week", type: TaskType.REMINDER, start: new Date(2026, 10, 21, 16, 30).getTime(), end: -1, taskStatus: TaskStatus.INCOMPLETE },
-		{name: "Work on Project", description: "Do Stuff for Comp Sci Project", type: TaskType.REMINDER, start: new Date(2026, 10, 15, 16, 30).getTime(), end: -1, taskStatus: TaskStatus.COMPLETE }
-		];
-		
+}	
+// CalenderTask is the visual display of a given task in the Calender component. displays task name and time, as well as the task's completion.
 export function CalenderTask({task, dynamicStyle}) {
 	const timeText = (task.type === TaskType.EVENT) ? new Date(task.start).toLocaleTimeString("en-US") + " - " + new Date(task.end).toLocaleTimeString("en-US")
 		: new Date(task.start).toLocaleTimeString("en-US");
@@ -47,12 +41,12 @@ export function CalenderTask({task, dynamicStyle}) {
 	</Pressable>
 	);
 }
+// function called by each instance of TaskContainer. search through all tasks and create a list of CalenderTask components for each task corresponding to the calling components given day, and hour values 
 export function insertTasksForDayAndHour(dayDelta, stamp, dynamicStyle, taskList) {
 	const tasksNow = [];
 	const unixTimeDayDelta = Date.UTC(2000, 0, 2, 0, 0) - Date.UTC(2000, 0, 1, 0, 0);
 	const unixTimeHourDelta = Date.UTC(2000, 0, 2, 2, 0) - Date.UTC(2000, 0, 2, 1, 0);
 	const taskBlockTimeStamp = stamp + dayDelta * unixTimeDayDelta;
-	// tasks array will probably be sorted, algorithm will change
 	for (let i=0; i<taskList.length; i+=1) {
 		if ((taskList[i].start >= taskBlockTimeStamp && taskList[i].start < taskBlockTimeStamp + unixTimeHourDelta)) {
 			tasksNow.push(

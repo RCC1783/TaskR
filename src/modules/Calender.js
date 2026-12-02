@@ -1,6 +1,8 @@
 import { Text, View, Pressable, ScrollView, Dimensions} from "react-native";
 import { styles } from "../styles";
 import { /*TaskType, TaskStatus,*/ insertTasksForDayAndHour } from "../modules/Task";
+// TimeStamp component is a container which orders and spaces an entire row of TaskContainers at a specific time. eg. sunday to saturday at 1:00pm. 
+// current is extra css used to bolden the current time.
 function TimeStamp({time, children, nextDay, current, dynamicStyle}) {
 	return (
 		<View style={[styles.hr, dynamicStyle.calender.tsContainer, nextDay]}>
@@ -9,6 +11,7 @@ function TimeStamp({time, children, nextDay, current, dynamicStyle}) {
 		</View>
 	);
 }
+// TaskContainer component loads all task for a given day and hour (determined by day, and stamp) and shrinks them to fit into a single cell in the Calender grid. 
 function TaskContainer({taskList, curDay, day, stamp, dynamicStyle}) {
 	const curDayStyle = (curDay === day) ? dynamicStyle.calender.taskContainer.curDay : 0;
 	const tasks = insertTasksForDayAndHour(day-curDay, stamp, dynamicStyle, taskList);
@@ -20,6 +23,8 @@ function TaskContainer({taskList, curDay, day, stamp, dynamicStyle}) {
 	);
 
 }
+// A row of the days Sunday to Saturday
+// curDay is used to bolden the current day of the week
 function CalenderHeader({curDay, days, dynamicStyle}) {
 	return (
 		<View style={dynamicStyle.calender.header}>
@@ -31,7 +36,9 @@ function CalenderHeader({curDay, days, dynamicStyle}) {
 	);
 }
 
+// the calender grid, contains rows of TimeStamp components which format CalenderTask components into a weekly schedule view.
 export function Calender({taskList}) {
+	// on mobile tasks are shrunk into coloured lines to keep the screen readable.
 	const surveyWidth = Dimensions.get("window").width <= 767;
 	const dynamicStyle = surveyWidth ? styles.mobileCalenderStyles : styles.calenderStyles;
 	const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
