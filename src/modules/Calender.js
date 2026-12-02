@@ -62,14 +62,14 @@ export function Calender({taskList}) {
 		} else {
 			suffix = "AM";
 		}
-		if (t==0) {
+		if (t===0) {
 			t = 12;
 		}
 		timestamps.push((<TimeStamp 
 			dynamicStyle={dynamicStyle}
 			key={i}
-			nextDay={(ot==23) ? dynamicStyle.calender.daySeperator : {}} 
-			current={(ot==curHour) ? dynamicStyle.calender.currentTime : {}}
+			nextDay={(ot===23) ? dynamicStyle.calender.daySeperator : {}} 
+			current={(ot===curHour) ? dynamicStyle.calender.currentTime : {}}
 			time={t+":00 "+suffix}
 			children={days.map((day, index) =>{return (<TaskContainer taskList={taskList} dynamicStyle={dynamicStyle} key={index} stamp={timeStampUnixTimeDate} day={index} curDay={curDay}/>)})}
 			/>));

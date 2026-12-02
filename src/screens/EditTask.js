@@ -61,7 +61,7 @@ export default function EditTask({ route }){
     const taskManager = new TaskManager();
 
     useEffect(() => {
-        taskManager.GetSingleTask(taskID).then(result => setTask(result));
+        taskManager.getSingleTask(taskID).then(result => setTask(result));
         console.log(task);
     }, [])
 

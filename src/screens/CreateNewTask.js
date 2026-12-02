@@ -57,7 +57,7 @@ export default function CreateNewTask({navigation}){
 
     useEffect(() => {
         if(newTask == null) return;
-        taskManager.UploadTask(newTask);
+        taskManager.uploadTask(newTask);
         navigation.goBack();
     }, [newTask])
 

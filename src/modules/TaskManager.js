@@ -13,7 +13,7 @@ import { firebaseAuth, firestoreDB } from "../firebaseConfig";
 
 // class which organzes all functions which send and retrieve tasks to and from firebase.
 export class TaskManager{
-    async GetTasks(){
+    async getTasks(){
         const currentUser = firebaseAuth.currentUser;
         const querySnapshot = await getDocs(collection(firestoreDB, currentUser.email));
     
@@ -28,7 +28,7 @@ export class TaskManager{
         return allDocs;
     }
 
-    async GetSingleTask(taskID){
+    async getSingleTask(taskID){
         const currentUser = firebaseAuth.currentUser;
         const taskRef = doc(firestoreDB, currentUser.email, taskID);
 
@@ -38,7 +38,7 @@ export class TaskManager{
     }
 
     // Uploads inputed task to firestore database
-    async UploadTask(newTask) {
+    async uploadTask(newTask) {
         const currentUser = firebaseAuth.currentUser;
         try{
             const docRef = doc(collection(firestoreDB, currentUser.email));
@@ -50,7 +50,7 @@ export class TaskManager{
         }
     }
 	// used to mark tasks as complete.
-    async UpdateTaskStatus(taskID, newStatus) {
+    async updateTaskStatus(taskID, newStatus) {
         const currentUser = firebaseAuth.currentUser;
         const taskRef = doc(firestoreDB, currentUser.email, taskID);
     
@@ -59,7 +59,7 @@ export class TaskManager{
         return GetTasks();
     }
 
-    async DeleteTasks() {
+    async deleteTasks() {
         const currentUser = firebaseAuth.currentUser;
         const query = await getDocs(collection(firestoreDB, currentUser.email));
         query.forEach(async (docSnapshot) => {
