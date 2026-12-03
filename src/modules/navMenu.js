@@ -13,7 +13,7 @@ export const NavMenu = ({navigation}) => {
     if(navigation == null) return;
     // Might replace w icons later
     return(
-        <View style={{flexDirection: 'row', padding: 10, alignItems: 'center', justifyContent: 'center', gap: 15, width: '100%', position: 'fixed', left: insets.left, bottom: insets.bottom}}>
+        <View style={{flexDirection: 'row', padding: 10, alignItems: 'center', justifyContent: 'center', gap: 15, width: '100%', position: 'fixed', left: 0, bottom: 0}}>
             <View style={styles.navMenu}>
                 <InteractivePressable 
                     style={styles.navMenu.button}

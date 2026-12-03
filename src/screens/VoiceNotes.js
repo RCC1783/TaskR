@@ -36,9 +36,6 @@ export function VoiceNotes({navigation}) {
 
     const saveRecording = async (uri) => {
         try {
-            if(!recordingsDirectory.exists){
-                recordingsDirectory.create();
-            }
             console.log(uri);
             const file = new File(uri);
             file.rename(`recording-${Date.now().toLocaleString()}`);
@@ -66,6 +63,12 @@ export function VoiceNotes({navigation}) {
     }, []);
 
     useEffect(() => {
+        if(!recordingsDirectory.exists){
+            recordingsDirectory.create();
+        }
+    })
+
+    useEffect(() => {
         console.log("wawa");
     }, [refresh]);
 
@@ -91,7 +94,7 @@ export function VoiceNotes({navigation}) {
             )}
 
             <FlatList
-                data={recordingsDirectory.list()}
+                data={recordingsDirectory.exists ? recordingsDirectory.list() : null}
                 keyExtractor={item => item.name}
                 renderItem={({item}) => (
                     <View style={styles.taskBlock}>

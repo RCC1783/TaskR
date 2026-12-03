@@ -13,7 +13,7 @@ import { firebaseAuth, firestoreDB } from "../firebaseConfig";
 import { TaskManager } from "../modules/TaskManager";
 import { TaskStatus } from "../modules/Task";
 
-// The main screen of the application. Displays most upcoming task and calendar view
+// The main screen of the application. Displays most upcoming task/oldest incomplete task and calendar view
 export default function HomeScreen({navigation}){
     let date = new Date();
     const taskManager = new TaskManager();
