@@ -139,7 +139,14 @@ export default function EditTask({ route }){
                 onPress={() => {
                     setNewTask(new Task(taskName, taskDescription, undefined, new Date(taskYear, taskMonth, taskDay, taskHour, taskMinute).getTime()));
                 }}
-                text={"Update Task"} kjdhfk
+                text={"Update Task"}
+            />
+            <InteractivePressable
+                style={styles.button}
+                onPress={() => {
+                    taskManager.deleteSingleTask(taskID).then(() => navigation.goBack());
+                }}
+                text={"Delete Task"}
             />
             <NavMenu navigation={navigation}/>
         </SafeAreaView>
