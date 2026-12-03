@@ -50,7 +50,9 @@ export default function AgendaScreen({navigation}) {
                         <Text style={styles.taskBlock.date}>Do by: {new Date(item.start).toLocaleString("en-US")}</Text>
                         <Text style={styles.taskBlock.title}>{item.name}</Text>
                         <Text style={styles.taskBlock.description}>{item.description}</Text>
-                        <Pressable>
+                        <Pressable
+                            onPress={() => navigation.navigate("editTask", {taskID: item.id, navigation: navigation})}
+                        >
                             <Text style={styles.taskBlock.editButton}>Edit</Text>
                         </Pressable>
                     </View>

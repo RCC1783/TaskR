@@ -28,7 +28,7 @@ export const NavMenu = ({navigation}) => {
                 <InteractivePressable 
                     onPress={() => navigation.navigate('voiceNotes')}
                     style={styles.navMenu.button}
-                    text={"Voice Notes"}
+                    text={"Record"}
                 />
             </View>
             <InteractivePressable 

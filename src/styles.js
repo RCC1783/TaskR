@@ -161,37 +161,37 @@ export const styles = StyleSheet.create({
     },
 
     navMenu: {
-	button: {
-		text: {
-		    fontSize: 14,
-		    fontFamily: "comfortaa",
-		    fontWeight: 'bold',
-		    color: "#fff",
+		button: {
+			text: {
+				fontSize: 14,
+				fontFamily: "comfortaa",
+				fontWeight: 'bold',
+				color: "#fff",
+			},
+			hover: {
+				backgroundColor: "rgba(51, 33, 67, 0.95)",
+				},
+			pressed: {
+				backgroundColor: "rgba(35, 23, 55, 0.95)",
+				transition: 'background-color 0s'
+			},
+			transition: 'background-color 0.25s',
+				backgroundColor: "rgba(41, 26, 65, 0.95)",
+			paddingVertical: 8,
+			paddingHorizontal: 10,
+			borderRadius: 16,
 		},
-		hover: {
-		    backgroundColor: "rgba(51, 33, 67, 0.95)",
-		    },
-		pressed: {
-		    backgroundColor: "rgba(35, 23, 55, 0.95)",
-		    transition: 'background-color 0s'
-		},
-		transition: 'background-color 0.25s',
-        	backgroundColor: "rgba(41, 26, 65, 0.95)",
-		paddingVertical: 8,
-		paddingHorizontal: "5%",
-		borderRadius: 16,
-	},
         flex: 1,
         flexDirection: 'row',
-        justifyContent: 'space-evenly',
-	alignItems: 'center',
+        justifyContent: 'space-between',
+		alignItems: 'center',
         
         backgroundColor: "rgba(41, 26, 65, 0.95)",
         borderRadius: 16,
         border: '1px solid rgba(244, 128, 255, 0.27)',
         
-        paddingHorizontal: 45,
-	paddingVertical: 2,
+        paddingHorizontal: "8%",
+		paddingVertical: 2,
         borderRadius: 25,
 
         boxShadow: '1px 2px 1.5px 0 rgba(231, 179, 255, 0.25) inset, 0 1px 5px 0 rgba(0, 0, 0, 0.15)',

@@ -59,6 +59,13 @@ export class TaskManager{
         return this.getTasks();
     }
 
+    async updateTask(taskID, updatedTask){
+        const currentUser = firebaseAuth.currentUser;
+        const taskRef = doc(firestoreDB, currentUser.email, taskID)
+
+        await updateDoc(taskRef, {...updatedTask})
+    }
+
     async deleteTasks() {
         const currentUser = firebaseAuth.currentUser;
         const query = await getDocs(collection(firestoreDB, currentUser.email));

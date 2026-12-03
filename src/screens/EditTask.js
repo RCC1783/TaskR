@@ -1,4 +1,4 @@
-import { Text, View, Pressable, FlatList, TextInput, } from "react-native";
+import { Text, View, Pressable, FlatList, TextInput, ScrollView, } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "../styles";
 import { useState, useEffect, useCallback } from "react";
@@ -65,20 +65,23 @@ export default function EditTask({ route }){
         console.log(task);
     }, [])
 
+    // Overwrites the defaults with data from the actual task
     useEffect(() => {
         if(task == null) return;
         setTaskName(task.name);
         setTaskDescription(task.description);
-        // let date = new Date(task.start);
-        // setTaskYear = date.getFullYear();
-        // setTaskDay = date.getDate();
+
+        let date = new Date(task.start);
+        setTaskYear(date.getFullYear());
+        setTaskDay(date.getDate());
+        setTaskHour(date.getHours());
+        setTaskMinute(date.getMinutes());
     }, [task])
 
-    useFocusEffect(
-        useCallback(() => {
-            
-        })
-    )
+    useEffect(() => {
+        if(newTask === null) return;
+        taskManager.updateTask(taskID, newTask).then(() => navigation.goBack());
+    }, [newTask])
 
     return(
         <SafeAreaView style={styles.viewportContainer}>
@@ -86,50 +89,57 @@ export default function EditTask({ route }){
             <TextInput
                 style={styles.textInput}
                 placeholder="Task Name"
+                placeholderTextColor={styles.textInput.placeholder.colour}
                 value={taskName}
                 onChangeText={setTaskName}
             />
             <TextInput
                 style={styles.textInput}
                 placeholder="Description"
+                placeholderTextColor={styles.textInput.placeholder.colour}
                 value={taskDescription}
                 onChangeText={setTaskDescription}
             />
+        <Text style={styles.h2}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
+        <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.timeSelect}>
-        <Text style={styles.timeSelect.text}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
-        <TextInput
-        style={styles.textInput}
-            placeholder="Year"
-            value={taskYear}
-            onChangeText={setTaskYear}
-        />
-        <ScrollSelect
-        name={"Month"}
-            parse={monthStringify}
-            value={taskMonth} onValueChange={setTaskMonth} min={0} max={11} step={1}
-        />
-        <ScrollSelect
-        name={"Day"}
-            parse={(day) =>{return day;}}
-            value={taskDay} onValueChange={setTaskDay} min={1} max={31} step={1}
-        />
-        <ScrollSelect
-        name={"Hour"}
-            parse={(hour) =>{return (hour == 0 || hour==12) ? 12 : hour % 12;}}
-            hideView={true}
-            value={taskHour} onValueChange={setTaskHour} min={0} max={23} step={1}
-        />
-        <ScrollSelect
-        name={"Minute"}
-            hideView={true}
-            parse={(minute) =>{return minute;}}
-            value={taskMinute} onValueChange={setTaskMinute} min={0} max={59} step={1}
-        />
+            <TextInput
+                style={styles.textInput}
+                placeholder="Year"
+                placeholderTextColor={styles.textInput.placeholder.colour}
+                value={taskYear}
+                onChangeText={setTaskYear}
+            />
+            <ScrollSelect
+            name={"Month"}
+                parse={monthStringify}
+                value={taskMonth} onValueChange={setTaskMonth} min={0} max={11} step={1}
+            />
+            <ScrollSelect
+            name={"Day"}
+                parse={(day) =>{return day;}}
+                value={taskDay} onValueChange={setTaskDay} min={1} max={31} step={1}
+            />
+            <ScrollSelect
+            name={"Hour"}
+                parse={(hour) =>{return (hour == 0 || hour==12) ? 12 : hour % 12;}}
+                hideView={true}
+                value={taskHour} onValueChange={setTaskHour} min={0} max={23} step={1}
+            />
+            <ScrollSelect
+            name={"Minute"}
+                hideView={true}
+                parse={(minute) =>{return minute;}}
+                value={taskMinute} onValueChange={setTaskMinute} min={0} max={59} step={1}
+            />
         </View>
+        </ScrollView>
             <InteractivePressable
                 style={styles.button}
-                onPress={() => setNewTask(new Task(taskName, taskDescription, undefined, new Date(taskYear, taskMonth, taskDay, taskHour, taskMinute).getTime()))}
-                text={"Create New Task"}
+                onPress={() => {
+                    setNewTask(new Task(taskName, taskDescription, undefined, new Date(taskYear, taskMonth, taskDay, taskHour, taskMinute).getTime()));
+                }}
+                text={"Update Task"} kjdhfk
             />
             <NavMenu navigation={navigation}/>
         </SafeAreaView>

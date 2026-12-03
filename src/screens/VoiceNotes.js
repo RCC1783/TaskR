@@ -14,6 +14,7 @@ export function VoiceNotes({navigation}) {
         <SafeAreaView style={styles.viewportContainer}>
             <Text style={styles.h1}>Sorry!</Text>
             <Text style={styles.h2}>Saving voice recordings is not currently supported on web. </Text>
+            <NavMenu navigation={navigation}/>
         </SafeAreaView>
     )
     const audioRecorder = useAudioRecorder({quality: RecordingPresets.HIGH_QUALITY, directory: 'document'});
