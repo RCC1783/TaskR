@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
         },
 
         backgroundColor: '#7B2CBF',
-	transition: 'background-color 0.25s',
+		transition: 'background-color 0.25s',
 
         shadowOpacity: 0.15,
         shadowRadius: 5,
@@ -147,6 +147,13 @@ export const styles = StyleSheet.create({
             justifyContent: 'flex-end',
             gap: 15
         },
+		checkBox: {
+			position: "absolute",
+			right: 15,
+			top: 15,
+			zIndex: 5,
+			elevation: 5,
+		},
 
 
         backgroundColor: 'rgba(54, 6, 91, 1)',
@@ -165,30 +172,30 @@ export const styles = StyleSheet.create({
     },
 
     navMenu: {
-	button: {
-		text: {
-		    fontSize: 14,
-		    fontFamily: "comfortaa",
-		    fontWeight: 'bold',
-		    color: "#fff",
+		button: {
+			text: {
+				fontSize: 14,
+				fontFamily: "comfortaa",
+				fontWeight: 'bold',
+				color: "#fff",
+			},
+			hover: {
+				backgroundColor: "rgba(51, 33, 67, 0.95)",
+				},
+			pressed: {
+				backgroundColor: "rgba(35, 23, 55, 0.95)",
+				transition: 'background-color 0s'
+			},
+			transition: 'background-color 0.25s',
+				backgroundColor: "rgba(41, 26, 65, 0.95)",
+			paddingVertical: 8,
+			paddingHorizontal: 10,
+			borderRadius: 16,
 		},
-		hover: {
-		    backgroundColor: "rgba(51, 33, 67, 0.95)",
-		    },
-		pressed: {
-		    backgroundColor: "rgba(35, 23, 55, 0.95)",
-		    transition: 'background-color 0s'
-		},
-		transition: 'background-color 0.25s',
-        	backgroundColor: "rgba(41, 26, 65, 0.95)",
-		paddingVertical: 8,
-		paddingHorizontal: "5%",
-		borderRadius: 16,
-	},
         flex: 1,
         flexDirection: 'row',
-        justifyContent: 'space-evenly',
-	alignItems: 'center',
+        justifyContent: 'space-between',
+		alignItems: 'center',
         
         backgroundColor: "rgba(41, 26, 65, 0.95)",
         borderRadius: 16,

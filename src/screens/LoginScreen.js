@@ -1,17 +1,20 @@
-import { Text, View, Pressable, TextInput, } from "react-native";
-import { useEffect, useState } from 'react';
-import { useNavigation } from "@react-navigation/native";
+import { Text, Pressable, TextInput, } from "react-native";
+import { useState } from 'react';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { InteractivePressable } from "../modules/InteractivePressable"
 import { styles } from "../styles";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 import { firebaseAuth } from "../firebaseConfig";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // Function to request sign in from firebase authentication module
 async function SignIn(email, password, navigation) {
     try{
         if(email == '' || password == '') return "sign in fail";
         const response = await signInWithEmailAndPassword(firebaseAuth, email, password);
+
+        let userEmail = JSON.stringify(response.user.email);
+        await AsyncStorage.setItem('email', userEmail);
 
         navigation.navigate("home");
         return "sign in success";
@@ -26,6 +29,9 @@ async function SignUp(email, password, navigation) {
     try {
         if(email == '' || password == '') return "sign up fail";
         const response = await createUserWithEmailAndPassword(firebaseAuth,email, password);
+
+        let userEmail = JSON.stringify(response.user.email);
+        await AsyncStorage.setItem('email', userEmail);
 
         navigation.navigate('home');
         return "sign up success";

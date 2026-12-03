@@ -1,10 +1,8 @@
-import { Text, View, Pressable, } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View, } from "react-native";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { InteractivePressable } from "./InteractivePressable"
 import { styles } from "../styles";
-import { useEffect, useState } from "react";
 
 // Reusable Navigation bar to switch between screens. Add to bottom of other screens to use
 export const NavMenu = ({navigation}) => {
@@ -13,12 +11,12 @@ export const NavMenu = ({navigation}) => {
     if(navigation == null) return;
     // Might replace w icons later
     return(
-        <View style={{flexDirection: 'row', padding: 10, alignItems: 'center', justifyContent: 'center', gap: 15, width: '100%', position: 'fixed', left: insets.left, bottom: insets.bottom}}>
+        <View style={{flexDirection: 'row', padding: 10, alignItems: 'center', justifyContent: 'center', gap: 15, width: '100%', position: 'fixed', left: 0, bottom: 0}}>
             <View style={styles.navMenu}>
                 <InteractivePressable 
-	    		style={styles.navMenu.button}
-	    		onPress={() => navigation.navigate('home')}
-                    	text={"Home"}
+                    style={styles.navMenu.button}
+                    onPress={() => navigation.navigate('home')}
+                    text={"Home"}
                 />
                 <InteractivePressable 
 	    		style={styles.navMenu.button}
@@ -28,8 +26,13 @@ export const NavMenu = ({navigation}) => {
                 <InteractivePressable 
 	    		onPress={() => navigation.navigate('agenda')}
                 	style={styles.navMenu.button}
-	    		text={"Agenda"}
-	    	/>
+	    		    text={"Agenda"}
+	    	    />
+                <InteractivePressable 
+                    onPress={() => navigation.navigate('voiceNotes')}
+                    style={styles.navMenu.button}
+                    text={"Record"}
+                />
             </View>
             <InteractivePressable 
                 style={[styles.button, {maxWidth: '15%', minWidth: 50}]}

@@ -9,7 +9,7 @@ import { getAuth } from 'firebase/auth';
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  apiKey: "AIzaSyDtE8_XpuqVR3okI6frd3xB_lntwtufBNk",
   authDomain: "taskr-c9177.firebaseapp.com",
   projectId: "taskr-c9177",
   storageBucket: "taskr-c9177.firebasestorage.app",

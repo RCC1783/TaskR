@@ -2,25 +2,13 @@ import { Text, View, Pressable, FlatList, TextInput, ScrollView, Switch, } from 
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "../styles";
 import { useState, useEffect } from "react";
-import { collection, doc, getDocs, setDoc, Timestamp } from "firebase/firestore";
-import { firestoreDB } from "../firebaseConfig";
 import { Task } from "../modules/Task"
 import { WheelPicker } from "../modules/WheelPicker";
 import { InteractivePressable } from "../modules/InteractivePressable";
 import { NavMenu } from "../modules/navMenu"
 import { scheduleTaskReminder } from "../modules/Reminders";
+import { TaskManager } from "../modules/TaskManager";
 
-// Uploads inputed task to firestore database
-async function UploadTask(newTask) {
-    try{
-        const docRef = doc(collection(firestoreDB, 'test'));
-        setDoc(docRef, {
-            ...newTask
-        });
-    } catch{
-        console.error("Fail to create task");
-    }
-}
 function monthStringify(month) {
 	const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 	return months[Math.round(month)];
@@ -87,9 +75,11 @@ export default function CreateNewTask({navigation}){
 	const setHour12 = (hour) => setTaskHour((hour % 12) + (taskHour >= 12 ? 12 : 0));
 	const setPeriod = (period) => setTaskHour((taskHour % 12) + (period === 1 ? 12 : 0));
 
+	const taskManager = new TaskManager();
+
     useEffect(() => {
         if(newTask == null) return;
-        UploadTask(newTask);
+        taskManager.uploadTask(newTask);
         scheduleTaskReminder(newTask);
         navigation.goBack();
     }, [newTask])
@@ -102,6 +92,7 @@ export default function CreateNewTask({navigation}){
                 style={[styles.textInput, {color: "#ffffff"}]}
                 placeholderTextColor={styles.textInput.placeholder.colour}
                 placeholder="Task Name"
+				placeholderTextColor={styles.textInput.placeholder.colour}
                 value={taskName}
                 onChangeText={setTaskName}
             />
@@ -109,9 +100,12 @@ export default function CreateNewTask({navigation}){
                 style={[styles.textInput, {color: "#ffffff"}]}
                 placeholderTextColor={styles.textInput.placeholder.colour}
                 placeholder="Description"
+				placeholderTextColor={styles.textInput.placeholder.colour}
                 value={taskDescription}
                 onChangeText={setTaskDescription}
             />
+		<Text style={styles.timeSelect.text}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
+		<ScrollView>
 	    <View style={styles.timeSelect}>
 	    <Text style={styles.timeSelect.text}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
 	    <View style={styles.wheelPicker.row}>

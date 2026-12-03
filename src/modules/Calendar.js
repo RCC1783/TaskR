@@ -1,6 +1,8 @@
 import { Text, View, Pressable, ScrollView, Dimensions} from "react-native";
 import { styles } from "../styles";
-import { /*TaskType, TaskStatus,*/ insertTasksForDayAndHour } from "../modules/Task";
+import { insertTasksForDayAndHour } from "../modules/Task";
+// TimeStamp component is a container which orders and spaces an entire row of TaskContainers at a specific time. eg. sunday to saturday at 1:00pm. 
+// current is extra css used to bolden the current time.
 function TimeStamp({time, children, nextDay, current, dynamicStyle}) {
 	return (
 		<View style={[styles.hr, dynamicStyle.calender.tsContainer, nextDay]}>
@@ -9,6 +11,7 @@ function TimeStamp({time, children, nextDay, current, dynamicStyle}) {
 		</View>
 	);
 }
+// TaskContainer component loads all task for a given day and hour (determined by day, and stamp) and shrinks them to fit into a single cell in the Calendar grid. 
 function TaskContainer({taskList, curDay, day, stamp, dynamicStyle}) {
 	const curDayStyle = (curDay === day) ? dynamicStyle.calender.taskContainer.curDay : 0;
 	const tasks = insertTasksForDayAndHour(day-curDay, stamp, dynamicStyle, taskList);
@@ -20,7 +23,9 @@ function TaskContainer({taskList, curDay, day, stamp, dynamicStyle}) {
 	);
 
 }
-function CalenderHeader({curDay, days, dynamicStyle}) {
+// A row of the days Sunday to Saturday
+// curDay is used to bolden the current day of the week
+function CalendarHeader({curDay, days, dynamicStyle}) {
 	return (
 		<View style={dynamicStyle.calender.header}>
 			{days.map((day, index) => {
@@ -31,7 +36,9 @@ function CalenderHeader({curDay, days, dynamicStyle}) {
 	);
 }
 
-export function Calender({taskList}) {
+// the calendar grid, contains rows of TimeStamp components which format CalendarTask components into a weekly schedule view.
+export function Calendar({taskList}) {
+	// on mobile tasks are shrunk into coloured lines to keep the screen readable.
 	const surveyWidth = Dimensions.get("window").width <= 767;
 	const dynamicStyle = surveyWidth ? styles.mobileCalenderStyles : styles.calenderStyles;
 	const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -55,14 +62,14 @@ export function Calender({taskList}) {
 		} else {
 			suffix = "AM";
 		}
-		if (t==0) {
+		if (t===0) {
 			t = 12;
 		}
 		timestamps.push((<TimeStamp 
 			dynamicStyle={dynamicStyle}
 			key={i}
-			nextDay={(ot==23) ? dynamicStyle.calender.daySeperator : {}} 
-			current={(ot==curHour) ? dynamicStyle.calender.currentTime : {}}
+			nextDay={(ot===23) ? dynamicStyle.calender.daySeperator : {}} 
+			current={(ot===curHour) ? dynamicStyle.calender.currentTime : {}}
 			time={t+":00 "+suffix}
 			children={days.map((day, index) =>{return (<TaskContainer taskList={taskList} dynamicStyle={dynamicStyle} key={index} stamp={timeStampUnixTimeDate} day={index} curDay={curDay}/>)})}
 			/>));
@@ -71,7 +78,7 @@ export function Calender({taskList}) {
 
 	return (
 		<ScrollView style={dynamicStyle.calender}>
-			<CalenderHeader dynamicStyle={dynamicStyle} curDay={days[curDay]} days={days}/>
+			<CalendarHeader dynamicStyle={dynamicStyle} curDay={days[curDay]} days={days}/>
 			{timestamps}
 		</ScrollView>
 	);
