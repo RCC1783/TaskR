@@ -2,6 +2,7 @@
 import HomeScreen from './src/screens/HomeScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import CreateNewTask from './src/screens/CreateNewTask';
+import TaskRScreen from './src/screens/TaskRScreen';
 
 // Modules
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -58,6 +59,7 @@ export default function App() {
         <NavigationContainer>
           <Stack.Navigator initialRouteName="login" screenOptions={{headerShown: false, gestureEnabled: true}}>
             <Stack.Screen name="home" component={HomeScreen} />
+            <Stack.Screen name="taskr" component={TaskRScreen} />
             <Stack.Screen name="agenda" component={AgendaScreen} />
             <Stack.Screen name="login" component={LoginScreen} />
             <Stack.Screen name="voiceNotes" component={VoiceNotes} />
@@ -72,5 +74,4 @@ export default function App() {
 /*
 ###   Resources used
 - For use font loading: https://docs.expo.dev/develop/user-interface/fonts/#with-usefonts-hook
-- For local notifications: https://docs.expo.dev/versions/v58.0.0/sdk/notifications/
 */

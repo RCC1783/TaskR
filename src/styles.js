@@ -136,6 +136,17 @@ export const styles = StyleSheet.create({
             width: '100%',
             textAlign: 'right'
         },
+        deleteButton: {
+            fontSize: 12,
+            fontFamily: "comfortaa",
+            fontWeight: "bold",
+            color: "#FF5C5C",
+        },
+        actions: {
+            flexDirection: 'row',
+            justifyContent: 'flex-end',
+            gap: 15
+        },
 		checkBox: {
 			position: "absolute",
 			right: 15,
@@ -190,8 +201,8 @@ export const styles = StyleSheet.create({
         borderRadius: 16,
         border: '1px solid rgba(244, 128, 255, 0.27)',
         
-        paddingHorizontal: "8%",
-		paddingVertical: 2,
+        paddingHorizontal: 25,
+	paddingVertical: 2,
         borderRadius: 25,
 
         boxShadow: '1px 2px 1.5px 0 rgba(231, 179, 255, 0.25) inset, 0 1px 5px 0 rgba(0, 0, 0, 0.15)',
@@ -218,7 +229,7 @@ export const styles = StyleSheet.create({
 		    	fontSize: 16,
 		    	fontWeight: 'light',
 		    	fontFamily: "comfortaa",
-			color: '#C77DFF',
+			color: '#ffffff',
 		},
 		slider: {
 			backgroundColor: "#000000",
@@ -232,12 +243,83 @@ export const styles = StyleSheet.create({
 		width: '100%',
 		maxWidth: 400
 	},
+	taskrScreen: {
+		title: {
+			fontSize: 40,
+			fontFamily: "comfortaa",
+			fontWeight: 'bold',
+			color: '#ffffff',
+			marginTop: 10,
+			marginBottom: 10
+		},
+		grid: {
+			flex: 1,
+			gap: 12
+		},
+		row: {
+			flex: 1,
+			flexDirection: 'row',
+			gap: 12
+		},
+		tile: {
+			flex: 1,
+			alignItems: 'center',
+			justifyContent: 'center',
+			padding: 10,
+			borderRadius: 20
+		},
+		tileText: {
+			fontSize: 22,
+			fontFamily: "comfortaa",
+			fontWeight: 'bold',
+			textAlign: 'center',
+			color: '#ffffff'
+		}
+	},
+	wheelPicker: {
+		row: {
+			flexDirection: 'row',
+			width: '100%',
+			gap: 5
+		},
+		highlight: {
+			position: 'absolute',
+			left: 0,
+			right: 0,
+			borderRadius: 10,
+			backgroundColor: 'rgba(224, 170, 255, 0.18)',
+			pointerEvents: 'none'
+		},
+		item: {
+			alignItems: 'center',
+			justifyContent: 'center'
+		},
+		text: {
+			fontSize: 18,
+			fontFamily: "comfortaa",
+			color: '#ffffff',
+			textAlign: 'center'
+		},
+		label: {
+			fontSize: 12,
+			fontFamily: "comfortaa",
+			color: '#ffffff',
+			textAlign: 'center',
+			marginBottom: 4
+		}
+	},
+	reminderHeader: {
+		flexDirection: "row",
+		alignItems: "center",
+		justifyContent: "space-between",
+		width: "100%"
+	},
 	timeSelect: {
 		text: {
 			fontSize: 16,
 			fontWeight: 'light',
 			fontFamily: "comfortaa",
-			color: '#C77DFF',
+			color: '#ffffff',
 			margin: 10,
 		},
 		backgroundColor: '#251064',
