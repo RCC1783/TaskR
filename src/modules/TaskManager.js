@@ -56,7 +56,7 @@ export class TaskManager{
     
         await updateDoc(taskRef, {taskStatus: newStatus});
     
-        return GetTasks();
+        return this.getTasks();
     }
 
     async deleteTasks() {

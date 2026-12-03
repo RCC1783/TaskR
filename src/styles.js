@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
         },
 
         backgroundColor: '#7B2CBF',
-	transition: 'background-color 0.25s',
+		transition: 'background-color 0.25s',
 
         shadowOpacity: 0.15,
         shadowRadius: 5,
@@ -136,6 +136,13 @@ export const styles = StyleSheet.create({
             width: '100%',
             textAlign: 'right'
         },
+		checkBox: {
+			position: "absolute",
+			right: 15,
+			top: 15,
+			zIndex: 5,
+			elevation: 5,
+		},
 
 
         backgroundColor: 'rgba(54, 6, 91, 1)',

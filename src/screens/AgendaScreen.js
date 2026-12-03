@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState } from "react";
 // import { collection, getDocs, Timestamp } from "firebase/firestore";
 // import { firestoreDB } from "../firebaseConfig";
 import { TaskManager } from "../modules/TaskManager";
+import { TaskStatus } from "../modules/Task";
 
 // Screen to display all tasks chronologically from oldest to newest
 export default function AgendaScreen({navigation}) {
@@ -43,7 +44,9 @@ export default function AgendaScreen({navigation}) {
                 keyExtractor={item => item.id}
                 renderItem={({item}) => (
                     <View style={styles.taskBlock}>
-                        <Checkbox 
+                        <Checkbox
+                            style={styles.taskBlock.checkBox} 
+                            color={item.taskStatus === TaskStatus.IN_PROGRESS ? '#f7b024' : '#53e93f' }
                             value={item.taskStatus != 0} 
                             onValueChange={() => taskManager.updateTaskStatus(item.id, (item.taskStatus + 1) % 3).then(result => {setTaskList(result)})}/>
                         <Text style={styles.taskBlock.date}>Do by: {new Date(item.start).toLocaleString("en-US")}</Text>
