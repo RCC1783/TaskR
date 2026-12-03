@@ -1,17 +1,7 @@
-import { Text, View, Pressable, FlatList, } from "react-native";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { InteractivePressable } from "../modules/InteractivePressable"
-import { Calendar } from "../modules/Calendar"
-
-import { styles } from "../styles";
-import { NavMenu } from "../modules/navMenu";
-import { useCallback, useEffect, useState } from "react";
-import { Checkbox } from 'expo-checkbox'
-import { collection, deleteDoc, getDocs, doc, Timestamp, getDoc, setDoc, updateDoc } from "firebase/firestore";
+import { collection, deleteDoc, getDocs, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { firebaseAuth, firestoreDB } from "../firebaseConfig";
 
-// class which organzes all functions which send and retrieve tasks to and from firebase.
+// class which organzes all functions which send and retrieve task data to and from firebase.
 export class TaskManager{
     async getTasks(){
         const currentUser = firebaseAuth.currentUser;

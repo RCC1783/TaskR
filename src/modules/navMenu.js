@@ -1,10 +1,8 @@
-import { Text, View, Pressable, } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { View, } from "react-native";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { InteractivePressable } from "./InteractivePressable"
 import { styles } from "../styles";
-import { useEffect, useState } from "react";
 
 // Reusable Navigation bar to switch between screens. Add to bottom of other screens to use
 export const NavMenu = ({navigation}) => {

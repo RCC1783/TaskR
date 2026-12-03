@@ -1,14 +1,11 @@
-import { Text, View, Pressable, FlatList, TextInput, ScrollView, } from "react-native";
+import { Text, View, TextInput, ScrollView, } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "../styles";
 import { useState, useEffect } from "react";
-import { collection, doc, getDocs, setDoc, Timestamp } from "firebase/firestore";
-import { firestoreDB } from "../firebaseConfig";
 import { Task } from "../modules/Task"
 import { Host, Slider, Column } from "@expo/ui"
 import { InteractivePressable } from "../modules/InteractivePressable";
 import { NavMenu } from "../modules/navMenu"
-import { firebaseAuth } from "../firebaseConfig";
 import { TaskManager } from "../modules/TaskManager";
 
 function monthStringify(month) {

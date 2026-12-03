@@ -1,6 +1,5 @@
-import { Text, View, Pressable, TextInput, } from "react-native";
-import { useEffect, useState } from 'react';
-import { useNavigation } from "@react-navigation/native";
+import { Text, Pressable, TextInput, } from "react-native";
+import { useState } from 'react';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { InteractivePressable } from "../modules/InteractivePressable"
 import { styles } from "../styles";

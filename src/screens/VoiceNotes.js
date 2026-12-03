@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { View, StyleSheet, Button, Alert, Text, Platform, FlatList, Pressable } from 'react-native';
+import { View, Alert, Text, Platform, FlatList, Pressable } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from '../styles';
 import { useAudioRecorder, AudioModule, RecordingPresets, setAudioModeAsync, useAudioRecorderState, useAudioPlayer } from 'expo-audio';

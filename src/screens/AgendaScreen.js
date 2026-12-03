@@ -2,7 +2,6 @@ import { Text, View, Pressable, FlatList, } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Checkbox } from 'expo-checkbox'
-// import { InteractivePressable } from "../modules/InteractivePressable"
 
 import { styles } from "../styles";
 import { NavMenu } from "../modules/navMenu";
