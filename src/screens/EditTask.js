@@ -100,7 +100,7 @@ export default function EditTask({ route }){
                 value={taskDescription}
                 onChangeText={setTaskDescription}
             />
-        <Text style={styles.h2}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
+        <Text style={styles.timeSelect.text}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
         <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.timeSelect}>
             <TextInput
