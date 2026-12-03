@@ -1,5 +1,5 @@
 import { Text, View, Pressable, FlatList, } from "react-native";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { useFocusEffect } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Checkbox } from 'expo-checkbox'
 // import { InteractivePressable } from "../modules/InteractivePressable"
@@ -7,8 +7,6 @@ import { Checkbox } from 'expo-checkbox'
 import { styles } from "../styles";
 import { NavMenu } from "../modules/navMenu";
 import { useCallback, useEffect, useState } from "react";
-// import { collection, getDocs, Timestamp } from "firebase/firestore";
-// import { firestoreDB } from "../firebaseConfig";
 import { TaskManager } from "../modules/TaskManager";
 import { TaskStatus } from "../modules/Task";
 

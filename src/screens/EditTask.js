@@ -44,7 +44,7 @@ function ScrollSelect({name, parse, value, onValueChange, min, max, step, hideVi
 
 // Screen where user is able to input task details and create the task
 export default function EditTask({ route }){
-    const { taskID } = route.params;
+    const { taskID, navigation } = route.params;
 
     const d = new Date(Date.now());
     const [taskName, setTaskName] = useState("");

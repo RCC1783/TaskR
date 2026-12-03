@@ -22,14 +22,17 @@ export default function HomeScreen({navigation}){
 
     useFocusEffect(
         useCallback(() => {
-            taskManager.getTasks().then(result => { setTaskList(result);});
+            taskManager.getTasks().then(result => { setTaskList(
+                    result.filter((task) => task.taskStatus !== TaskStatus.COMPLETE)
+                );
+            });
         }, [])
     );
 
     useEffect(() => {
         taskList.sort((a, b) => {
             return a.start - b.start;
-        })
+        });
     }, [taskList])
 
     return (
@@ -41,6 +44,9 @@ export default function HomeScreen({navigation}){
             <View style={styles.hr}/>
             <Text style={styles.h2}>Upcoming</Text>
 
+            {taskList.length == 0 && (
+                <Text style={styles.h2}>Loading...</Text>
+            )}
             {taskList.length > 0 && (
                 <View style={styles.taskBlock}>
                     <Checkbox 
@@ -52,7 +58,7 @@ export default function HomeScreen({navigation}){
                     <Text style={styles.taskBlock.title}>{taskList[0].name}</Text>
                     <Text style={styles.taskBlock.description}>{taskList[0].description}</Text>
                     <Pressable
-                        onPress={() => navigation.navigate("editTask", {taskID: taskList[0].id})}>
+                        onPress={() => navigation.navigate("editTask", {taskID: taskList[0].id, navigation: navigation})}>
                         <Text style={styles.taskBlock.editButton}>Edit</Text>
                     </Pressable>
                 </View>
