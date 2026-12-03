@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { collection, doc, getDocs, setDoc, Timestamp } from "firebase/firestore";
 import { firestoreDB } from "../firebaseConfig";
 import { Task } from "../modules/Task"
-import { Host, Slider, Column } from "@expo/ui"
+import { WheelPicker } from "../modules/WheelPicker";
 import { InteractivePressable } from "../modules/InteractivePressable";
 import { NavMenu } from "../modules/navMenu"
 import { scheduleTaskReminder } from "../modules/Reminders";
@@ -40,20 +40,25 @@ function reminderStringify(days, hours, minutes) {
 	return Math.round(days)+"d "+Math.round(hours)+"h "+Math.round(minutes)+"m before due";
 }
 
-function ScrollSelect({name, parse, value, onValueChange, min, max, step, hideView=true}) {
-	return (
-	<Host matchContents={{vertical: true}} style={styles.scrollSelect}>
-		<Column spacing={8} style={styles.scrollSelect}>
-		<View style={styles.scrollSelect.titleContainer}>
-			<Text style={styles.scrollSelect.title}>{name + ((hideView) ? '\0' : ": ")}</Text>
-			<Text style={styles.scrollSelect.title}>{(hideView) ? null : parse(value)}</Text>
-		</View>
-		<Slider style={styles.scrollSelect.slider} value={value} onValueChange={onValueChange} min={min} max={max} step={step}/>
-		</Column>
-	</Host>
-	);
-
+function daysInMonth(year, month) {
+	return new Date(year, month + 1, 0).getDate();
 }
+function numberItems(start, end, pad=false) {
+	return Array.from({length: end - start + 1}, (_, i) => {
+		const n = start + i;
+		return {label: (pad && n < 10) ? "0"+n : String(n), value: n};
+	});
+}
+
+const THIS_YEAR = new Date().getFullYear();
+const MONTH_ITEMS = Array.from({length: 12}, (_, i) => ({label: monthStringify(i), value: i}));
+const YEAR_ITEMS = numberItems(THIS_YEAR, THIS_YEAR + 30);
+const HOUR_ITEMS = numberItems(1, 12);
+const MINUTE_ITEMS = numberItems(0, 59, true);
+const PERIOD_ITEMS = [{label: "AM", value: 0}, {label: "PM", value: 1}];
+const REMINDER_DAY_ITEMS = numberItems(0, 30);
+const REMINDER_HOUR_ITEMS = numberItems(0, 23);
+const REMINDER_MINUTE_ITEMS = numberItems(0, 59);
 
 // Screen where user is able to input task details and create the task
 export default function CreateNewTask({navigation}){
@@ -70,6 +75,17 @@ export default function CreateNewTask({navigation}){
 	const [reminderDays, setReminderDays] = useState(0);
 	const [reminderHours, setReminderHours] = useState(1);
 	const [reminderMins, setReminderMins] = useState(0);
+	const dayItems = numberItems(1, daysInMonth(taskYear, taskMonth));
+	const changeMonth = (month) => {
+		setTaskMonth(month);
+		setTaskDay(Math.min(taskDay, daysInMonth(taskYear, month)));
+	};
+	const changeYear = (year) => {
+		setTaskYear(year);
+		setTaskDay(Math.min(taskDay, daysInMonth(year, taskMonth)));
+	};
+	const setHour12 = (hour) => setTaskHour((hour % 12) + (taskHour >= 12 ? 12 : 0));
+	const setPeriod = (period) => setTaskHour((taskHour % 12) + (period === 1 ? 12 : 0));
 
     useEffect(() => {
         if(newTask == null) return;
@@ -98,35 +114,16 @@ export default function CreateNewTask({navigation}){
             />
 	    <View style={styles.timeSelect}>
 	    <Text style={styles.timeSelect.text}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
-	    <TextInput
-		style={[styles.textInput, {color: "#ffffff"}]}
-		placeholderTextColor={styles.textInput.placeholder.colour}
-	    	placeholder="Year"
-	    	value={taskYear}
-	    	onChangeText={setTaskYear}
-	    />
-	    <ScrollSelect
-		name={"Month"}
-	    	parse={monthStringify}
-	    	value={taskMonth} onValueChange={setTaskMonth} min={0} max={11} step={1}
-	    />
-	    <ScrollSelect
-		name={"Day"}
-	    	parse={(day) =>{return day;}}
-	    	value={taskDay} onValueChange={setTaskDay} min={1} max={31} step={1}
-	    />
-	    <ScrollSelect
-		name={"Hour"}
-	    	parse={(hour) =>{return (hour == 0 || hour==12) ? 12 : hour % 12;}}
-	    	hideView={true}
-	    	value={taskHour} onValueChange={setTaskHour} min={0} max={23} step={1}
-	    />
-	    <ScrollSelect
-		name={"Minute"}
-	    	hideView={true}
-	    	parse={(minute) =>{return minute;}}
-	    	value={taskMinute} onValueChange={setTaskMinute} min={0} max={59} step={1}
-	    />
+	    <View style={styles.wheelPicker.row}>
+		<WheelPicker flex={2} items={MONTH_ITEMS} value={taskMonth} onValueChange={changeMonth}/>
+		<WheelPicker items={dayItems} value={taskDay} onValueChange={setTaskDay}/>
+		<WheelPicker flex={1.3} items={YEAR_ITEMS} value={taskYear} onValueChange={changeYear}/>
+	    </View>
+	    <View style={styles.wheelPicker.row}>
+		<WheelPicker items={HOUR_ITEMS} value={taskHour % 12 || 12} onValueChange={setHour12}/>
+		<WheelPicker items={MINUTE_ITEMS} value={taskMinute} onValueChange={setTaskMinute}/>
+		<WheelPicker items={PERIOD_ITEMS} value={taskHour >= 12 ? 1 : 0} onValueChange={setPeriod}/>
+	    </View>
 	    </View>
 	    <View style={styles.timeSelect}>
 	    <View style={styles.reminderHeader}>
@@ -141,21 +138,11 @@ export default function CreateNewTask({navigation}){
 	    {reminderOn && (
 	    <>
 	    <Text style={styles.timeSelect.text}>{reminderStringify(reminderDays, reminderHours, reminderMins)}</Text>
-	    <ScrollSelect
-		name={"Days"}
-	    	parse={(days) =>{return days;}}
-	    	value={reminderDays} onValueChange={setReminderDays} min={0} max={30} step={1}
-	    />
-	    <ScrollSelect
-		name={"Hours"}
-	    	parse={(hours) =>{return hours;}}
-	    	value={reminderHours} onValueChange={setReminderHours} min={0} max={23} step={1}
-	    />
-	    <ScrollSelect
-		name={"Minutes"}
-	    	parse={(minutes) =>{return minutes;}}
-	    	value={reminderMins} onValueChange={setReminderMins} min={0} max={59} step={1}
-	    />
+	    <View style={styles.wheelPicker.row}>
+		<WheelPicker label={"Days"} items={REMINDER_DAY_ITEMS} value={reminderDays} onValueChange={setReminderDays}/>
+		<WheelPicker label={"Hours"} items={REMINDER_HOUR_ITEMS} value={reminderHours} onValueChange={setReminderHours}/>
+		<WheelPicker label={"Minutes"} items={REMINDER_MINUTE_ITEMS} value={reminderMins} onValueChange={setReminderMins}/>
+	    </View>
 	    </>
 	    )}
 	    </View>

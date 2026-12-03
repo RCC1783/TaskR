@@ -21,6 +21,11 @@ export const NavMenu = ({navigation}) => {
                     	text={"Home"}
                 />
                 <InteractivePressable 
+	    		style={styles.navMenu.button}
+	    		onPress={() => navigation.navigate('taskr')}
+                    	text={"TaskR"}
+                />
+                <InteractivePressable 
 	    		onPress={() => navigation.navigate('agenda')}
                 	style={styles.navMenu.button}
 	    		text={"Agenda"}
