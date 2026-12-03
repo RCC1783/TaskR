@@ -44,7 +44,7 @@ function ScrollSelect({name, parse, value, onValueChange, min, max, step, hideVi
 
 // Screen where user is able to input task details and create the task
 export default function EditTask({ route }){
-    const { taskID, navigation } = route.params;
+    const { task, navigation } = route.params;
 
     const d = new Date(Date.now());
     const [taskName, setTaskName] = useState("");
@@ -56,18 +56,18 @@ export default function EditTask({ route }){
     const [taskHour, setTaskHour] = useState(d.getHours());
     const [taskMinute, setTaskMinute] = useState(d.getMinutes());
 
-    const [task, setTask] = useState(null);
+    const [currentTask, setTask] = useState(null);
 
     const taskManager = new TaskManager();
 
     useEffect(() => {
-        taskManager.getSingleTask(taskID).then(result => setTask(result));
+        taskManager.getSingleTask(task.id).then(result => setTask(result));
         console.log(task);
     }, [])
 
     // Overwrites the defaults with data from the actual task
     useEffect(() => {
-        if(task == null) return;
+        if(currentTask == null) return;
         setTaskName(task.name);
         setTaskDescription(task.description);
 
@@ -76,11 +76,11 @@ export default function EditTask({ route }){
         setTaskDay(date.getDate());
         setTaskHour(date.getHours());
         setTaskMinute(date.getMinutes());
-    }, [task])
+    }, [currentTask])
 
     useEffect(() => {
         if(newTask === null) return;
-        taskManager.updateTask(taskID, newTask).then(() => navigation.goBack());
+        taskManager.updateTask(task.id, newTask).then(() => navigation.goBack());
     }, [newTask])
 
     return(
@@ -144,7 +144,7 @@ export default function EditTask({ route }){
             <InteractivePressable
                 style={styles.button}
                 onPress={() => {
-                    taskManager.deleteSingleTask(taskID).then(() => navigation.goBack());
+                    taskManager.deleteSingleTask(task).then(() => navigation.goBack());
                 }}
                 text={"Delete Task"}
             />

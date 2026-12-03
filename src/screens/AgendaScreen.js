@@ -9,17 +9,8 @@ import { useCallback, useEffect, useState } from "react";
 // import { collection, getDocs, Timestamp } from "firebase/firestore";
 import { deleteDoc, doc } from "firebase/firestore";
 import { firestoreDB } from "../firebaseConfig";
-import { GetTasks } from "./HomeScreen";
-import { cancelTaskReminder } from "../modules/Reminders";
-
 import { TaskManager } from "../modules/TaskManager";
 import { TaskStatus } from "../modules/Task";
-
-// deletes a task from firebase
-async function DeleteTask(task) {
-    await deleteDoc(doc(firestoreDB, "test", task.id));
-    cancelTaskReminder(task);
-}
 
 // Screen to display all tasks chronologically from oldest to newest
 export default function AgendaScreen({navigation}) {
@@ -40,11 +31,11 @@ export default function AgendaScreen({navigation}) {
         })
     }, [taskList])
 
-        const removeTask = (task) => {
-            DeleteTask(task)
-                .then(() => setTaskList(taskList.filter((item) => item.id !== task.id)))
-                .catch(console.error);
-        }
+    const removeTask = (task) => {
+        taskManager.deleteSingleTask(task)
+            .then(() => setTaskList(taskList.filter((item) => item.id !== task.id)))
+            .catch(console.error);
+    }
 
     return(
         <SafeAreaView style={styles.viewportContainer}>
@@ -69,7 +60,7 @@ export default function AgendaScreen({navigation}) {
                         <Text style={styles.taskBlock.description}>{item.description}</Text>
                         <View style={styles.taskBlock.actions}>
                             <Pressable
-                              onPress={() => navigation.navigate("editTask", {taskID: item.id, navigation: navigation})}
+                              onPress={() => navigation.navigate("editTask", {task: item, navigation: navigation})}
                             >
                                 <Text style={[styles.taskBlock.editButton, {width: 'auto'}]}>Edit</Text>
                             </Pressable>

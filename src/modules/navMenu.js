@@ -1,4 +1,4 @@
-import { View, } from "react-native";
+import { ScrollView, View, } from "react-native";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { InteractivePressable } from "./InteractivePressable"
@@ -12,7 +12,7 @@ export const NavMenu = ({navigation}) => {
     // Might replace w icons later
     return(
         <View style={{flexDirection: 'row', padding: 10, alignItems: 'center', justifyContent: 'center', gap: 15, width: '100%', position: 'fixed', left: 0, bottom: 0}}>
-            <View style={styles.navMenu}>
+            <ScrollView contentContainerStyle={styles.navMenu} horizontal={true} nestedScrollEnabled={true}>
                 <InteractivePressable 
                     style={styles.navMenu.button}
                     onPress={() => navigation.navigate('home')}
@@ -33,7 +33,7 @@ export const NavMenu = ({navigation}) => {
                     style={styles.navMenu.button}
                     text={"Record"}
                 />
-            </View>
+            </ScrollView>
             <InteractivePressable 
                 style={[styles.button, {maxWidth: '15%', minWidth: 50}]}
                 onPress={() => navigation.navigate("newTask")}

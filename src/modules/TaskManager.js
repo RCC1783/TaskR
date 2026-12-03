@@ -1,16 +1,13 @@
 import { collection, deleteDoc, getDocs, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { firebaseAuth, firestoreDB } from "../firebaseConfig";
+import { cancelTaskReminder } from "./Reminders"
 
 // class which organzes all functions which send and retrieve task data to and from firebase.
 export class TaskManager{
-    currentUser;
-
-    TaskManager(){
-        currentUser = firebaseAuth.currentUser;
-    }
+    currentUser = firebaseAuth.currentUser;
 
     async getTasks(){
-        const querySnapshot = await getDocs(collection(firestoreDB, currentUser.email));
+        const querySnapshot = await getDocs(collection(firestoreDB, this.currentUser.email));
     
         let allDocs = [];
         querySnapshot.forEach((doc) => {
@@ -25,7 +22,7 @@ export class TaskManager{
 
     async getSingleTask(taskID){
         try {
-            const taskRef = doc(firestoreDB, currentUser.email, taskID);
+            const taskRef = doc(firestoreDB, this.currentUser.email, taskID);
 
             let task = await getDoc(taskRef);
             console.log(task.data());
@@ -40,7 +37,7 @@ export class TaskManager{
     // Uploads inputed task to firestore database
     async uploadTask(newTask) {
         try{
-            const docRef = doc(collection(firestoreDB, currentUser.email));
+            const docRef = doc(collection(firestoreDB, this.currentUser.email));
             setDoc(docRef, {
                 ...newTask
             });
@@ -52,7 +49,7 @@ export class TaskManager{
 	// Update the task status property of a single task.
     async updateTaskStatus(taskID, newStatus) {
         try {
-            const taskRef = doc(firestoreDB, currentUser.email, taskID);
+            const taskRef = doc(firestoreDB, this.currentUser.email, taskID);
             await updateDoc(taskRef, {taskStatus: newStatus});
         
         } catch (error) {
@@ -64,7 +61,7 @@ export class TaskManager{
     // Update all of the properties of a task
     async updateTask(taskID, updatedTask){
         try {
-            const taskRef = doc(firestoreDB, currentUser.email, taskID);
+            const taskRef = doc(firestoreDB, this.currentUser.email, taskID);
 
             await updateDoc(taskRef, {...updatedTask});
         } catch (error) {
@@ -75,7 +72,7 @@ export class TaskManager{
     // Debug function for deleting all user tasks
     async deleteTasks() {
         try {
-            const query = await getDocs(collection(firestoreDB, currentUser.email));
+            const query = await getDocs(collection(firestoreDB, this.currentUser.email));
             query.forEach(async (docSnapshot) => {
                 await deleteDoc(doc(firestoreDB, currentUser.email, docSnapshot.id));
             });
@@ -85,9 +82,10 @@ export class TaskManager{
     }
 
     // Delete a task from firestore database using the tasks ID
-    async deleteSingleTask(taskID){
+    async deleteSingleTask(task){
         try {
-            await deleteDoc(doc(firestoreDB, currentUser.email, taskID));
+            await deleteDoc(doc(firestoreDB, this.currentUser.email, task.id));
+            cancelTaskReminder(task);
         } catch (error) {
             console.warn("Failed to delete task. " + error);
         }

@@ -88,63 +88,60 @@ export default function CreateNewTask({navigation}){
         <SafeAreaView style={styles.viewportContainer}>
             <Text style={styles.h1}>Create New Task</Text>
             <ScrollView style={{flex: 1}} contentContainerStyle={{gap: 10}}>
-            <TextInput
-                style={[styles.textInput, {color: "#ffffff"}]}
-                placeholderTextColor={styles.textInput.placeholder.colour}
-                placeholder="Task Name"
-				placeholderTextColor={styles.textInput.placeholder.colour}
-                value={taskName}
-                onChangeText={setTaskName}
-            />
-            <TextInput
-                style={[styles.textInput, {color: "#ffffff"}]}
-                placeholderTextColor={styles.textInput.placeholder.colour}
-                placeholder="Description"
-				placeholderTextColor={styles.textInput.placeholder.colour}
-                value={taskDescription}
-                onChangeText={setTaskDescription}
-            />
-		<Text style={styles.timeSelect.text}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
-		<ScrollView>
-	    <View style={styles.timeSelect}>
-	    <Text style={styles.timeSelect.text}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
-	    <View style={styles.wheelPicker.row}>
-		<WheelPicker flex={2} items={MONTH_ITEMS} value={taskMonth} onValueChange={changeMonth}/>
-		<WheelPicker items={dayItems} value={taskDay} onValueChange={setTaskDay}/>
-		<WheelPicker flex={1.3} items={YEAR_ITEMS} value={taskYear} onValueChange={changeYear}/>
-	    </View>
-	    <View style={styles.wheelPicker.row}>
-		<WheelPicker items={HOUR_ITEMS} value={taskHour % 12 || 12} onValueChange={setHour12}/>
-		<WheelPicker items={MINUTE_ITEMS} value={taskMinute} onValueChange={setTaskMinute}/>
-		<WheelPicker items={PERIOD_ITEMS} value={taskHour >= 12 ? 1 : 0} onValueChange={setPeriod}/>
-	    </View>
-	    </View>
-	    <View style={styles.timeSelect}>
-	    <View style={styles.reminderHeader}>
-	    <Text style={styles.timeSelect.text}>Reminder</Text>
-	    <Switch
-		value={reminderOn}
-		onValueChange={setReminderOn}
-		trackColor={{false: "#240046", true: "#7B2CBF"}}
-		thumbColor={"#E0AAFF"}
-	    />
-	    </View>
-	    {reminderOn && (
-	    <>
-	    <Text style={styles.timeSelect.text}>{reminderStringify(reminderDays, reminderHours, reminderMins)}</Text>
-	    <View style={styles.wheelPicker.row}>
-		<WheelPicker label={"Days"} items={REMINDER_DAY_ITEMS} value={reminderDays} onValueChange={setReminderDays}/>
-		<WheelPicker label={"Hours"} items={REMINDER_HOUR_ITEMS} value={reminderHours} onValueChange={setReminderHours}/>
-		<WheelPicker label={"Minutes"} items={REMINDER_MINUTE_ITEMS} value={reminderMins} onValueChange={setReminderMins}/>
-	    </View>
-	    </>
-	    )}
-	    </View>
-            <InteractivePressable
-                style={styles.button}
-                onPress={() => setNewTask(new Task(taskName, taskDescription, undefined, new Date(taskYear, taskMonth, taskDay, taskHour, taskMinute).getTime(), undefined, undefined, reminderOn ? Math.round(reminderDays) * 1440 + Math.round(reminderHours) * 60 + Math.round(reminderMins) : -1))}
-                text={"Create New Task"}
-            />
+				<TextInput
+					style={[styles.textInput, {color: "#ffffff"}]}
+					placeholder="Task Name"
+					placeholderTextColor={styles.textInput.placeholder.colour}
+					value={taskName}
+					onChangeText={setTaskName}
+				/>
+				<TextInput
+					style={[styles.textInput, {color: "#ffffff"}]}
+					placeholder="Description"
+					placeholderTextColor={styles.textInput.placeholder.colour}
+					value={taskDescription}
+					onChangeText={setTaskDescription}
+				/>
+				<Text style={styles.timeSelect.text}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
+				<View style={styles.timeSelect}>
+					<Text style={styles.timeSelect.text}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
+					<View style={styles.wheelPicker.row}>
+						<WheelPicker flex={2} items={MONTH_ITEMS} value={taskMonth} onValueChange={changeMonth}/>
+						<WheelPicker items={dayItems} value={taskDay} onValueChange={setTaskDay}/>
+						<WheelPicker flex={1.3} items={YEAR_ITEMS} value={taskYear} onValueChange={changeYear}/>
+					</View>
+					<View style={styles.wheelPicker.row}>
+						<WheelPicker items={HOUR_ITEMS} value={taskHour % 12 || 12} onValueChange={setHour12}/>
+						<WheelPicker items={MINUTE_ITEMS} value={taskMinute} onValueChange={setTaskMinute}/>
+						<WheelPicker items={PERIOD_ITEMS} value={taskHour >= 12 ? 1 : 0} onValueChange={setPeriod}/>
+					</View>
+				</View>
+				<View style={styles.timeSelect}>
+					<View style={styles.reminderHeader}>
+						<Text style={styles.timeSelect.text}>Reminder</Text>
+						<Switch
+						value={reminderOn}
+						onValueChange={setReminderOn}
+						trackColor={{false: "#240046", true: "#7B2CBF"}}
+						thumbColor={"#E0AAFF"}
+						/>
+					</View>
+					{reminderOn && (
+						<ScrollView>
+							<Text style={styles.timeSelect.text}>{reminderStringify(reminderDays, reminderHours, reminderMins)}</Text>
+							<View style={styles.wheelPicker.row}>
+								<WheelPicker label={"Days"} items={REMINDER_DAY_ITEMS} value={reminderDays} onValueChange={setReminderDays}/>
+								<WheelPicker label={"Hours"} items={REMINDER_HOUR_ITEMS} value={reminderHours} onValueChange={setReminderHours}/>
+								<WheelPicker label={"Minutes"} items={REMINDER_MINUTE_ITEMS} value={reminderMins} onValueChange={setReminderMins}/>
+							</View>
+						</ScrollView>
+					)}
+				</View>
+				<InteractivePressable
+					style={styles.button}
+					onPress={() => setNewTask(new Task(taskName, taskDescription, undefined, new Date(taskYear, taskMonth, taskDay, taskHour, taskMinute).getTime(), undefined, undefined, reminderOn ? Math.round(reminderDays) * 1440 + Math.round(reminderHours) * 60 + Math.round(reminderMins) : -1))}
+					text={"Create New Task"}
+				/>
             </ScrollView>
             <NavMenu navigation={navigation}/>
         </SafeAreaView>
