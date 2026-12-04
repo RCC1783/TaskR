@@ -17,13 +17,17 @@ export default function HomeScreen({navigation}){
     const taskManager = new TaskManager();
 
     const [taskList, setTaskList] = useState([]);
+    const [taskList_all, setTaskList_all] = useState([]);
 
     const filterTasks = async () => {
         let tasks = await taskManager.getTasks();
-        tasks = tasks.filter((task) => task.taskStatus != TaskStatus.COMPLETE);
+
         tasks = tasks.sort((a, b) => {
             return new Date(a.start).getTime() - new Date(b.start).getTime();
         });
+        setTaskList_all(tasks);
+        
+        tasks = tasks.filter((task) => task.taskStatus != TaskStatus.COMPLETE);
         setTaskList(tasks);
     }
 
@@ -64,7 +68,7 @@ export default function HomeScreen({navigation}){
             
             <View style={styles.hr}/>
 
-	        <Calendar taskList={taskList}/>
+	        <Calendar taskList={taskList_all}/>
 
             <NavMenu navigation={navigation}/>
         </SafeAreaView>
