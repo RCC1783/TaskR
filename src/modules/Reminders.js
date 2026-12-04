@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { AppState, Platform } from "react-native";
 import * as Notifications from "expo-notifications";
-import { GetTasks } from "../screens/HomeScreen";
+import { TaskManager } from "./TaskManager";
+import { TaskStatus } from "./Task";
 
 const CHANNEL_ID = "reminders";
 const ID_PREFIX = "reminder-";
@@ -141,11 +142,17 @@ async function scheduleReminder(task){
 }
 
 async function syncReminders(){
+    const manager = new TaskManager();
+
+    if(!manager.currentUser){
+        return;
+    }
+
     await cancelReminders();
 
-    const tasks = await GetTasks();
+    const tasks = await manager.getTasks();
     const upcoming = tasks
-        .filter((task) => getReminderTime(task) > Date.now())
+        .filter((task) => task.taskStatus !== TaskStatus.COMPLETE && getReminderTime(task) > Date.now())
         .sort((a, b) => getReminderTime(a) - getReminderTime(b))
         .slice(0, MAX_SCHEDULED);
 

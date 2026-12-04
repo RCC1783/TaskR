@@ -4,9 +4,9 @@ import { styles } from "../styles";
 
 const ITEM_HEIGHT = 36;
 const VISIBLE_ITEMS = 5;
-const PADDING = ITEM_HEIGHT * Math.floor(VISIBLE_ITEMS / 2);
 
-export function WheelPicker({items, value, onValueChange, label, flex=1}){
+export function WheelPicker({items, value, onValueChange, label, flex=1, rows=VISIBLE_ITEMS}){
+    const padding = ITEM_HEIGHT * Math.floor(rows / 2);
     const scrollRef = useRef(null);
     const timer = useRef(null);
     const found = items.findIndex((item) => item.value === value);
@@ -46,8 +46,8 @@ export function WheelPicker({items, value, onValueChange, label, flex=1}){
     return(
         <View style={{flex: flex}}>
             {label ? <Text style={styles.wheelPicker.label}>{label}</Text> : null}
-            <View style={{height: ITEM_HEIGHT * VISIBLE_ITEMS}}>
-                <View style={[styles.wheelPicker.highlight, {top: PADDING, height: ITEM_HEIGHT}]}/>
+            <View style={{height: ITEM_HEIGHT * rows}}>
+                <View style={[styles.wheelPicker.highlight, {top: padding, height: ITEM_HEIGHT}]}/>
                 <ScrollView
                     ref={scrollRef}
                     nestedScrollEnabled
@@ -59,7 +59,7 @@ export function WheelPicker({items, value, onValueChange, label, flex=1}){
                     contentOffset={{x: 0, y: index * ITEM_HEIGHT}}
                     onContentSizeChange={() => scrollRef.current?.scrollTo({ y: index * ITEM_HEIGHT, animated: false })}
                     onScroll={handleScroll}
-                    contentContainerStyle={{paddingVertical: PADDING}}
+                    contentContainerStyle={{paddingVertical: padding}}
                 >
                     {items.map((item, i) => (
                         <Pressable

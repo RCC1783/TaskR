@@ -5,6 +5,7 @@ import { Checkbox } from 'expo-checkbox'
 
 import { styles } from "../styles";
 import { NavMenu } from "../modules/navMenu";
+import { ConfirmModal } from "../modules/ConfirmModal";
 import { useCallback, useEffect, useState } from "react";
 // import { collection, getDocs, Timestamp } from "firebase/firestore";
 import { deleteDoc, doc } from "firebase/firestore";
@@ -13,11 +14,18 @@ import { TaskManager } from "../modules/TaskManager";
 import { TaskStatus } from "../modules/Task";
 
 // Screen to display all tasks chronologically from oldest to newest
-export default function AgendaScreen({navigation}) {
+export default function AgendaScreen({navigation, route}) {
     let date = new Date();
     const taskManager = new TaskManager();
     
     const [taskList, setTaskList] = useState([]);
+    const [taskToDelete, setTaskToDelete] = useState(null);
+    const [confirmVisible, setConfirmVisible] = useState(false);
+    const [todoOnly, setTodoOnly] = useState(route?.params?.filter === "todo");
+
+    useEffect(() => {
+        setTodoOnly(route?.params?.filter === "todo");
+    }, [route?.params?.filter]);
     
     useFocusEffect(
         useCallback(() => {
@@ -30,6 +38,8 @@ export default function AgendaScreen({navigation}) {
             return a.start - b.start;
         })
     }, [taskList])
+
+    const visibleTasks = todoOnly ? taskList.filter((task) => task.taskStatus !== TaskStatus.COMPLETE) : taskList;
 
     const removeTask = (task) => {
         taskManager.deleteSingleTask(task)
@@ -44,9 +54,16 @@ export default function AgendaScreen({navigation}) {
             <Text style={styles.h1}>{date.toDateString()}</Text>
             
             <View style={styles.hr}/>
-            <Text style={styles.h2}>All</Text>
+            <View style={{flexDirection: 'row', gap: 20}}>
+                <Pressable onPress={() => setTodoOnly(false)}>
+                    <Text style={[styles.h2, {opacity: todoOnly ? 0.4 : 1}]}>All</Text>
+                </Pressable>
+                <Pressable onPress={() => setTodoOnly(true)}>
+                    <Text style={[styles.h2, {opacity: todoOnly ? 1 : 0.4}]}>To-Do</Text>
+                </Pressable>
+            </View>
             <FlatList
-                data={taskList}
+                data={visibleTasks}
                 keyExtractor={item => item.id}
                 renderItem={({item}) => (
                     <View style={styles.taskBlock}>
@@ -64,7 +81,10 @@ export default function AgendaScreen({navigation}) {
                             >
                                 <Text style={[styles.taskBlock.editButton, {width: 'auto'}]}>Edit</Text>
                             </Pressable>
-                            <Pressable onPress={() => removeTask(item)}>
+                            <Pressable onPress={() => {
+                                setTaskToDelete(item);
+                                setConfirmVisible(true);
+                            }}>
                                 <Text style={styles.taskBlock.deleteButton}>Delete</Text>
                             </Pressable>
                         </View>
@@ -72,6 +92,15 @@ export default function AgendaScreen({navigation}) {
                 )}
             />
             
+            <ConfirmModal
+                visible={confirmVisible}
+                message={"Are you sure you want to delete " + (taskToDelete?.name ?? "this task") + "?"}
+                onConfirm={() => {
+                    removeTask(taskToDelete);
+                    setConfirmVisible(false);
+                }}
+                onCancel={() => setConfirmVisible(false)}
+            />
             <NavMenu navigation={navigation}/>
         </SafeAreaView>
     )

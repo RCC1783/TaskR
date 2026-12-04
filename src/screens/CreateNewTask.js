@@ -31,6 +31,15 @@ function reminderStringify(days, hours, minutes) {
 function daysInMonth(year, month) {
 	return new Date(year, month + 1, 0).getDate();
 }
+function nextWeekday(weekday, hour, minute) {
+	const next = new Date();
+	next.setHours(hour, minute, 0, 0);
+	next.setDate(next.getDate() + (weekday - next.getDay() + 7) % 7);
+	if (next.getTime() <= Date.now()) {
+		next.setDate(next.getDate() + 7);
+	}
+	return next.getTime();
+}
 function numberItems(start, end, pad=false) {
 	return Array.from({length: end - start + 1}, (_, i) => {
 		const n = start + i;
@@ -44,6 +53,9 @@ const YEAR_ITEMS = numberItems(THIS_YEAR, THIS_YEAR + 30);
 const HOUR_ITEMS = numberItems(1, 12);
 const MINUTE_ITEMS = numberItems(0, 59, true);
 const PERIOD_ITEMS = [{label: "AM", value: 0}, {label: "PM", value: 1}];
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const WEEKDAY_ITEMS = WEEKDAYS.map((name, i) => ({label: name, value: i}));
+const TEMPLATE_ITEMS = [{label: "One Time Task", value: 0}, {label: "Recurring Event", value: 1}];
 const REMINDER_DAY_ITEMS = numberItems(0, 30);
 const REMINDER_HOUR_ITEMS = numberItems(0, 23);
 const REMINDER_MINUTE_ITEMS = numberItems(0, 59);
@@ -63,6 +75,8 @@ export default function CreateNewTask({navigation}){
 	const [reminderDays, setReminderDays] = useState(0);
 	const [reminderHours, setReminderHours] = useState(1);
 	const [reminderMins, setReminderMins] = useState(0);
+	const [template, setTemplate] = useState(0);
+	const [taskWeekday, setTaskWeekday] = useState(d.getDay());
 	const dayItems = numberItems(1, daysInMonth(taskYear, taskMonth));
 	const changeMonth = (month) => {
 		setTaskMonth(month);
@@ -71,6 +85,12 @@ export default function CreateNewTask({navigation}){
 	const changeYear = (year) => {
 		setTaskYear(year);
 		setTaskDay(Math.min(taskDay, daysInMonth(year, taskMonth)));
+	};
+	const createTask = () => {
+		const isRecurring = template === 1;
+		const start = isRecurring ? nextWeekday(taskWeekday, taskHour, taskMinute) : new Date(taskYear, taskMonth, taskDay, taskHour, taskMinute).getTime();
+		const reminder = reminderOn ? Math.round(reminderDays) * 1440 + Math.round(reminderHours) * 60 + Math.round(reminderMins) : -1;
+		setNewTask(new Task(taskName, taskDescription, undefined, start, undefined, undefined, reminder, isRecurring ? taskWeekday : -1));
 	};
 	const setHour12 = (hour) => setTaskHour((hour % 12) + (taskHour >= 12 ? 12 : 0));
 	const setPeriod = (period) => setTaskHour((taskHour % 12) + (period === 1 ? 12 : 0));
@@ -102,14 +122,22 @@ export default function CreateNewTask({navigation}){
 					value={taskDescription}
 					onChangeText={setTaskDescription}
 				/>
-				<Text style={styles.timeSelect.text}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
 				<View style={styles.timeSelect}>
-					<Text style={styles.timeSelect.text}>{"Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute)}</Text>
-					<View style={styles.wheelPicker.row}>
-						<WheelPicker flex={2} items={MONTH_ITEMS} value={taskMonth} onValueChange={changeMonth}/>
-						<WheelPicker items={dayItems} value={taskDay} onValueChange={setTaskDay}/>
-						<WheelPicker flex={1.3} items={YEAR_ITEMS} value={taskYear} onValueChange={changeYear}/>
-					</View>
+					<WheelPicker label={"Template"} rows={3} items={TEMPLATE_ITEMS} value={template} onValueChange={setTemplate}/>
+				</View>
+				<View style={styles.timeSelect}>
+					<Text style={styles.timeSelect.text}>{template === 0 ? "Time: "+monthStringify(taskMonth)+" "+taskDay+", "+taskYear+" at "+timeSelect(taskHour, taskMinute) : "Time: Every "+WEEKDAYS[taskWeekday]+" at "+timeSelect(taskHour, taskMinute)}</Text>
+					{template === 0 ? (
+						<View style={styles.wheelPicker.row}>
+							<WheelPicker flex={2} items={MONTH_ITEMS} value={taskMonth} onValueChange={changeMonth}/>
+							<WheelPicker items={dayItems} value={taskDay} onValueChange={setTaskDay}/>
+							<WheelPicker flex={1.3} items={YEAR_ITEMS} value={taskYear} onValueChange={changeYear}/>
+						</View>
+					) : (
+						<View style={styles.wheelPicker.row}>
+							<WheelPicker items={WEEKDAY_ITEMS} value={taskWeekday} onValueChange={setTaskWeekday}/>
+						</View>
+					)}
 					<View style={styles.wheelPicker.row}>
 						<WheelPicker items={HOUR_ITEMS} value={taskHour % 12 || 12} onValueChange={setHour12}/>
 						<WheelPicker items={MINUTE_ITEMS} value={taskMinute} onValueChange={setTaskMinute}/>
@@ -139,7 +167,7 @@ export default function CreateNewTask({navigation}){
 				</View>
 				<InteractivePressable
 					style={styles.button}
-					onPress={() => setNewTask(new Task(taskName, taskDescription, undefined, new Date(taskYear, taskMonth, taskDay, taskHour, taskMinute).getTime(), undefined, undefined, reminderOn ? Math.round(reminderDays) * 1440 + Math.round(reminderHours) * 60 + Math.round(reminderMins) : -1))}
+					onPress={createTask}
 					text={"Create New Task"}
 				/>
             </ScrollView>

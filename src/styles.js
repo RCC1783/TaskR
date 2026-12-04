@@ -243,6 +243,31 @@ export const styles = StyleSheet.create({
 		width: '100%',
 		maxWidth: 400
 	},
+	confirmModal: {
+		overlay: {
+			flex: 1,
+			justifyContent: 'center',
+			alignItems: 'center',
+			padding: 20,
+			backgroundColor: 'rgba(0, 0, 0, 0.6)'
+		},
+		box: {
+			width: '100%',
+			maxWidth: 400,
+			gap: 10,
+			padding: 20,
+			borderRadius: 20,
+			backgroundColor: '#240046'
+		},
+		text: {
+			fontSize: 20,
+			fontFamily: "comfortaa",
+			fontWeight: 'bold',
+			textAlign: 'center',
+			color: '#ffffff',
+			marginBottom: 10
+		}
+	},
 	taskrScreen: {
 		title: {
 			fontSize: 40,
