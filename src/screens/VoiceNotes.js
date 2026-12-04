@@ -69,7 +69,7 @@ export function VoiceNotes({navigation}) {
     })
 
     useEffect(() => {
-        console.log("wawa");
+        console.log("triggered screen refresh");
     }, [refresh]);
 
     return(
