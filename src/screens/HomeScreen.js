@@ -43,7 +43,7 @@ export default function HomeScreen({navigation}){
             <Text style={styles.h2}>Upcoming</Text>
 
             {taskList.length == 0 && (
-                <Text style={styles.h2}>Loading...</Text>
+                <Text style={styles.h2}>No tasks! Good Job!</Text>
             )}
             {taskList.length > 0 && (
                 <View style={styles.taskBlock}>
@@ -51,7 +51,7 @@ export default function HomeScreen({navigation}){
                         style={styles.taskBlock.checkBox}
                         color={ taskList[0].taskStatus === TaskStatus.IN_PROGRESS ? '#f7b024' : '#53e93f' }
                         value={taskList[0].taskStatus != 0} 
-                        onValueChange={() => taskManager.updateTaskStatus(taskList[0].id, (taskList[0].taskStatus + 1) % 3).then(result => {setTaskList(result)})}/>
+                        onValueChange={() => taskManager.updateTaskStatus(taskList[0].id, (taskList[0].taskStatus + 1) % 3).then(result => {setTaskList(result.filter((task) => task.taskStatus !== TaskStatus.COMPLETE))})}/>
                     <Text style={styles.taskBlock.date}>Do by: {new Date(taskList[0].start).toLocaleString("en-US")}</Text>
                     <Text style={styles.taskBlock.title}>{taskList[0].name}</Text>
                     <Text style={styles.taskBlock.description}>{taskList[0].description}</Text>
