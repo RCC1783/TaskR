@@ -3,17 +3,15 @@ import { useFocusEffect } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Checkbox } from 'expo-checkbox'
 
+const SMALL_HIT_SLOP = { top: 10, bottom: 10, left: 10, right: 10 };
+
 import { styles } from "../styles";
 import { NavMenu } from "../modules/navMenu";
 import { ConfirmModal } from "../modules/ConfirmModal";
 import { useCallback, useEffect, useState } from "react";
-// import { collection, getDocs, Timestamp } from "firebase/firestore";
-import { deleteDoc, doc } from "firebase/firestore";
-import { firestoreDB } from "../firebaseConfig";
 import { TaskManager } from "../modules/TaskManager";
 import { TaskStatus } from "../modules/Task";
 
-// Screen to display all tasks chronologically from oldest to newest
 export default function AgendaScreen({navigation, route}) {
     let date = new Date();
     const taskManager = new TaskManager();
@@ -55,10 +53,10 @@ export default function AgendaScreen({navigation, route}) {
             
             <View style={styles.hr}/>
             <View style={{flexDirection: 'row', gap: 20}}>
-                <Pressable onPress={() => setTodoOnly(false)}>
+                <Pressable hitSlop={SMALL_HIT_SLOP} onPress={() => setTodoOnly(false)}>
                     <Text style={[styles.h2, {opacity: todoOnly ? 0.4 : 1}]}>All</Text>
                 </Pressable>
-                <Pressable onPress={() => setTodoOnly(true)}>
+                <Pressable hitSlop={SMALL_HIT_SLOP} onPress={() => setTodoOnly(true)}>
                     <Text style={[styles.h2, {opacity: todoOnly ? 1 : 0.4}]}>To-Do</Text>
                 </Pressable>
             </View>
@@ -68,7 +66,8 @@ export default function AgendaScreen({navigation, route}) {
                 renderItem={({item}) => (
                     <View style={styles.taskBlock}>
                         <Checkbox
-                            style={styles.taskBlock.checkBox} 
+                            style={styles.taskBlock.checkBox}
+                            hitSlop={SMALL_HIT_SLOP}
                             color={item.taskStatus === TaskStatus.IN_PROGRESS ? '#f7b024' : '#53e93f' }
                             value={item.taskStatus != 0} 
                             onValueChange={() => taskManager.updateTaskStatus(item.id, (item.taskStatus + 1) % 3).then(result => {setTaskList(result)})}/>
@@ -77,11 +76,12 @@ export default function AgendaScreen({navigation, route}) {
                         <Text style={styles.taskBlock.description}>{item.description}</Text>
                         <View style={styles.taskBlock.actions}>
                             <Pressable
+                              hitSlop={SMALL_HIT_SLOP}
                               onPress={() => navigation.navigate("editTask", {task: item, navigation: navigation})}
                             >
                                 <Text style={[styles.taskBlock.editButton, {width: 'auto'}]}>Edit</Text>
                             </Pressable>
-                            <Pressable onPress={() => {
+                            <Pressable hitSlop={SMALL_HIT_SLOP} onPress={() => {
                                 setTaskToDelete(item);
                                 setConfirmVisible(true);
                             }}>

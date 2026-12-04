@@ -7,6 +7,8 @@ import { InteractivePressable } from '../modules/InteractivePressable';
 import { NavMenu } from '../modules/navMenu';
 import { File, Directory, Paths} from 'expo-file-system'
 
+const SMALL_HIT_SLOP = { top: 10, bottom: 10, left: 10, right: 10 };
+
 export function VoiceNotes({navigation}) {
     const [refresh, setRefresh] = useState(false);
 
@@ -30,7 +32,6 @@ export function VoiceNotes({navigation}) {
     };
 
     const stopRecording = async () => {
-        // The recording will be available on `audioRecorder.uri`.
         await audioRecorder.stop();
     };
 
@@ -56,8 +57,6 @@ export function VoiceNotes({navigation}) {
             setAudioModeAsync({
                 playsInSilentMode: true,
                 allowsRecording: true,
-                // To record in the background, also set allowsBackgroundRecording: true
-                // and enable the enableBackgroundRecording config plugin option.
             });
         })();
     }, []);
@@ -99,14 +98,14 @@ export function VoiceNotes({navigation}) {
                 renderItem={({item}) => (
                     <View style={styles.taskBlock}>
                         <Text style={styles.taskBlock.description}>{item.name}</Text>
-                        <Pressable onPress={() => {
+                        <Pressable hitSlop={SMALL_HIT_SLOP} onPress={() => {
                             player.replace(item.uri);
                             player.seekTo(0);
                             player.play();
                         }}>
                             <Text style={styles.taskBlock.editButton}>Play</Text>
                         </Pressable>
-                        <Pressable onPress={() => {
+                        <Pressable hitSlop={SMALL_HIT_SLOP} onPress={() => {
                             item.delete();
                             setRefresh(!refresh);
                         }}>
