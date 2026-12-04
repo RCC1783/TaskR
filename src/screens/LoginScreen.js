@@ -1,5 +1,5 @@
 import { Text, Pressable, TextInput, } from "react-native";
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { InteractivePressable } from "../modules/InteractivePressable"
 import { styles } from "../styles";
@@ -47,6 +47,10 @@ export default function LoginScreen({navigation}){
     const [password, setPassword] = useState("");
 
     const [signInState, setSignInState] = useState('');
+    const passwordInput = useRef(null);
+
+    const logIn = () => SignIn(email, password, navigation)
+        .then(result => {setSignInState(result)});
 
     return (
         <SafeAreaView style={[styles.viewportContainer, styles.viewportContainer.homeScreen, { justifyContent:'center', alignItems: 'center'}]}>
@@ -63,21 +67,25 @@ export default function LoginScreen({navigation}){
                 placeholderTextColor={styles.textInput.placeholder.colour}
                 inputMode="email-address"
                 autoCapitalize="none"
+                returnKeyType="next"
                 value={email}
                 onChangeText={setEmail}
+                onSubmitEditing={() => password == "" ? passwordInput.current?.focus() : logIn()}
             />
             <TextInput
+                ref={passwordInput}
                 style={styles.textInput}
                 placeholder="password"
                 placeholderTextColor={styles.textInput.placeholder.colour}
                 autoCapitalize="none"
                 secureTextEntry={true}
+                returnKeyType="go"
                 value={password}
                 onChangeText={setPassword}
+                onSubmitEditing={logIn}
             />
             <InteractivePressable
-                onPress={()=> SignIn(email, password, navigation)
-                    .then(result => {setSignInState(result)})}
+                onPress={logIn}
                 style={styles.button}
                 text={"Log In"}
             />

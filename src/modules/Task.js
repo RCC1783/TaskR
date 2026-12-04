@@ -21,7 +21,8 @@ export class Task {
 	end;
 	taskStatus;
 	reminderMinutes;
-	constructor(name='',description='No description provided', type=TaskType.REMINDER, start=Date.now(), end=-1, taskStatus=TaskStatus.INCOMPLETE, reminderMinutes=-1) {
+	recurringDay;
+	constructor(name='',description='No description provided', type=TaskType.REMINDER, start=Date.now(), end=-1, taskStatus=TaskStatus.INCOMPLETE, reminderMinutes=-1, recurringDay=-1) {
 		this.name=name;
 		this.description=description;
 		this.type = type;
@@ -29,6 +30,7 @@ export class Task {
 		this.end = end;
 		this.taskStatus = taskStatus;
 		this.reminderMinutes = reminderMinutes;
+		this.recurringDay = recurringDay;
 	}
 }	
 // CalendarTask is the visual display of a given task in the Calendar component. displays task name and time, as well as the task's completion.

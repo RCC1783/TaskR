@@ -3,6 +3,7 @@ import HomeScreen from './src/screens/HomeScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import CreateNewTask from './src/screens/CreateNewTask';
 import TaskRScreen from './src/screens/TaskRScreen';
+import PopulateWorkblocks from './src/screens/PopulateWorkblocks';
 
 // Modules
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -60,6 +61,7 @@ export default function App() {
           <Stack.Navigator initialRouteName="login" screenOptions={{headerShown: false, gestureEnabled: true}}>
             <Stack.Screen name="home" component={HomeScreen} />
             <Stack.Screen name="taskr" component={TaskRScreen} />
+            <Stack.Screen name="populateWorkblocks" component={PopulateWorkblocks} />
             <Stack.Screen name="agenda" component={AgendaScreen} />
             <Stack.Screen name="login" component={LoginScreen} />
             <Stack.Screen name="voiceNotes" component={VoiceNotes} />
