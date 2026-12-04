@@ -17,21 +17,25 @@ export default function HomeScreen({navigation}){
     const taskManager = new TaskManager();
 
     const [taskList, setTaskList] = useState([]);
+    const [taskList_all, setTaskList_all] = useState([]);
+
+    const filterTasks = async () => {
+        let tasks = await taskManager.getTasks();
+
+        tasks = tasks.sort((a, b) => {
+            return new Date(a.start).getTime() - new Date(b.start).getTime();
+        });
+        setTaskList_all(tasks);
+        
+        tasks = tasks.filter((task) => task.taskStatus != TaskStatus.COMPLETE);
+        setTaskList(tasks);
+    }
 
     useFocusEffect(
         useCallback(() => {
-            taskManager.getTasks().then(result => { setTaskList(
-                    result.filter((task) => task.taskStatus !== TaskStatus.COMPLETE)
-                );
-            });
+            filterTasks();
         }, [])
     );
-
-    useEffect(() => {
-        taskList.sort((a, b) => {
-            return a.start - b.start;
-        });
-    }, [taskList])
 
     return (
         <SafeAreaView style={styles.viewportContainer}>
@@ -52,7 +56,7 @@ export default function HomeScreen({navigation}){
                         hitSlop={SMALL_HIT_SLOP}
                         color={ taskList[0].taskStatus === TaskStatus.IN_PROGRESS ? '#f7b024' : '#53e93f' }
                         value={taskList[0].taskStatus != 0} 
-                        onValueChange={() => taskManager.updateTaskStatus(taskList[0].id, (taskList[0].taskStatus + 1) % 3).then(result => {setTaskList(result.filter((task) => task.taskStatus !== TaskStatus.COMPLETE))})}/>
+                        onValueChange={() => taskManager.updateTaskStatus(taskList[0].id, (taskList[0].taskStatus + 1) % 3).then(() => filterTasks())}/>
                     <Text style={styles.taskBlock.date}>Do by: {new Date(taskList[0].start).toLocaleString("en-US")}</Text>
                     <Text style={styles.taskBlock.title}>{taskList[0].name}</Text>
                     <Text style={styles.taskBlock.description}>{taskList[0].description}</Text>
@@ -66,7 +70,7 @@ export default function HomeScreen({navigation}){
             
             <View style={styles.hr}/>
 
-	        <Calendar taskList={taskList}/>
+	        <Calendar taskList={taskList_all}/>
 
             <NavMenu navigation={navigation}/>
         </SafeAreaView>
