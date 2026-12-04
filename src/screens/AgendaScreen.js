@@ -23,21 +23,25 @@ export default function AgendaScreen({navigation, route}) {
     const [confirmVisible, setConfirmVisible] = useState(false);
     const [todoOnly, setTodoOnly] = useState(route?.params?.filter === "todo");
 
+    const filterTasks = async () => {
+        let tasks = await taskManager.getTasks();
+
+        tasks = tasks.sort((a, b) => {
+            return new Date(a.start).getTime() - new Date(b.start).getTime();
+        });
+
+        setTaskList(tasks);
+    }
+
     useEffect(() => {
         setTodoOnly(route?.params?.filter === "todo");
     }, [route?.params?.filter]);
     
     useFocusEffect(
         useCallback(() => {
-            taskManager.getTasks().then(result => { setTaskList(result);});
+            filterTasks();
         }, [])
     );
-
-    useEffect(() => {
-        taskList.sort((a, b) => {
-            return a.start - b.start;
-        })
-    }, [taskList])
 
     const visibleTasks = todoOnly ? taskList.filter((task) => task.taskStatus !== TaskStatus.COMPLETE) : taskList;
 
@@ -71,7 +75,7 @@ export default function AgendaScreen({navigation, route}) {
                             style={styles.taskBlock.checkBox} 
                             color={item.taskStatus === TaskStatus.IN_PROGRESS ? '#f7b024' : '#53e93f' }
                             value={item.taskStatus != 0} 
-                            onValueChange={() => taskManager.updateTaskStatus(item.id, (item.taskStatus + 1) % 3).then(result => {setTaskList(result)})}/>
+                            onValueChange={() => taskManager.updateTaskStatus(item.id, (item.taskStatus + 1) % 3).then(() => filterTasks())}/>
                         <Text style={styles.taskBlock.date}>Do by: {new Date(item.start).toLocaleString("en-US")}</Text>
                         <Text style={styles.taskBlock.title}>{item.name}</Text>
                         <Text style={styles.taskBlock.description}>{item.description}</Text>
